@@ -1,0 +1,131 @@
+# Single source of truth for the SolidWorks skill.
+# Every canonical verb listed here MUST have a JSON Schema in contracts/tools.json.
+# Levels: verified | pilot | reference_only | not_implemented
+#   verified        - executed and checked end-to-end
+#   pilot           - implemented, needs real-SolidWorks acceptance on target machine
+#   reference_only  - documented API path, no implementation
+#   not_implemented - declared in contract, intentionally absent on this adapter
+
+contract_version: "1.0.0"
+skill_version: "0.1.0"
+name: "solidworks"
+
+adapters:
+  com_windows:
+    title: "SolidWorks COM (Windows)"
+    requires:
+      os: "windows"
+      solidworks: "2026 (any recent version with late-bound COM)"
+      python: ">=3.9"
+      packages: ["pywin32"]
+    level: pilot
+    note: "Drives a live licensed SolidWorks instance. Produces native SLDPRT/SLDASM/SLDDRW."
+  mock:
+    title: "In-memory contract simulator"
+    requires:
+      os: "any"
+    level: verified
+    note: "Deterministic model for contract tests and offline agent development. Never claims to be a SolidWorks document."
+  headless_occt:
+    title: "Headless OCCT / neutral formats"
+    requires:
+      os: "any"
+      packages: ["OCP"]
+    level: not_implemented
+    note: "Reserved for STEP/DXF-only workflows without SolidWorks. Output is never labelled as a SolidWorks model."
+
+transports:
+  stdio:
+    title: "MCP over stdio"
+    default: true
+    requires: []
+    note: "Local agents on the Windows machine. No ports, no tokens."
+  http:
+    title: "MCP Streamable HTTP"
+    default: false
+    requires: ["bearer token when binding beyond loopback"]
+    note: "Agents that only speak HTTP/MCP. Same verbs and dispatcher as stdio."
+
+limits:
+  com_single_instance: true
+  com_threading: "STA; all calls serialized by cross-process lock"
+  arbitrary_code_execution: false
+  headless_native_sldprt: false
+
+verbs:
+  sw.session.info:
+    level: verified
+    adapters: {com_windows: pilot, mock: verified, headless_occt: not_implemented}
+    summary: "Report active adapter, transport, contract version and verification levels."
+  sw.document.create:
+    level: pilot
+    adapters: {com_windows: pilot, mock: verified, headless_occt: not_implemented}
+    summary: "Create a new part, assembly or drawing from a template."
+  sw.document.open:
+    level: pilot
+    adapters: {com_windows: pilot, mock: verified, headless_occt: not_implemented}
+    summary: "Open an existing native or neutral document."
+  sw.document.close:
+    level: pilot
+    adapters: {com_windows: pilot, mock: verified, headless_occt: not_implemented}
+    summary: "Close a document by id, optionally saving."
+  sw.document.save:
+    level: pilot
+    adapters: {com_windows: pilot, mock: verified, headless_occt: not_implemented}
+    summary: "Save a document in native or exported format."
+  sw.sketch.open:
+    level: pilot
+    adapters: {com_windows: pilot, mock: verified, headless_occt: not_implemented}
+    summary: "Open a sketch on a named reference plane or planar face."
+  sw.sketch.add_entities:
+    level: pilot
+    adapters: {com_windows: pilot, mock: verified, headless_occt: not_implemented}
+    summary: "Add lines, circles, arcs and rectangles to the active sketch."
+  sw.sketch.add_constraints:
+    level: pilot
+    adapters: {com_windows: pilot, mock: verified, headless_occt: not_implemented}
+    summary: "Add geometric relations and driving dimensions to the active sketch."
+  sw.sketch.close:
+    level: pilot
+    adapters: {com_windows: pilot, mock: verified, headless_occt: not_implemented}
+    summary: "Exit the active sketch."
+  sw.feature.extrude:
+    level: pilot
+    adapters: {com_windows: pilot, mock: verified, headless_occt: not_implemented}
+    summary: "Create a boss extrude from the selected sketch."
+  sw.feature.cut_extrude:
+    level: pilot
+    adapters: {com_windows: pilot, mock: verified, headless_occt: not_implemented}
+    summary: "Create a cut extrude from the selected sketch."
+  sw.feature.fillet:
+    level: reference_only
+    adapters: {com_windows: reference_only, mock: not_implemented, headless_occt: not_implemented}
+    summary: "Apply a constant-radius fillet to selected edges."
+  sw.dimension.set:
+    level: pilot
+    adapters: {com_windows: pilot, mock: verified, headless_occt: not_implemented}
+    summary: "Set a driving dimension by name or feature/sketch qualifier."
+  sw.dimension.get:
+    level: pilot
+    adapters: {com_windows: pilot, mock: verified, headless_occt: not_implemented}
+    summary: "Read dimensions of a document."
+  sw.configuration.create:
+    level: pilot
+    adapters: {com_windows: pilot, mock: verified, headless_occt: not_implemented}
+    summary: "Create a named configuration."
+  sw.configuration.activate:
+    level: pilot
+    adapters: {com_windows: pilot, mock: verified, headless_occt: not_implemented}
+    summary: "Activate a configuration."
+  sw.model.inspect:
+    level: pilot
+    adapters: {com_windows: pilot, mock: verified, headless_occt: not_implemented}
+    summary: "Read bounding box, mass properties, feature tree and body count."
+  sw.export:
+    level: pilot
+    adapters: {com_windows: pilot, mock: verified, headless_occt: not_implemented}
+    summary: "Export the active document to STEP, IGES, STL, DXF, PDF or PNG."
+  sw.job.run:
+    level: pilot
+    adapters: {com_windows: pilot, mock: verified, headless_occt: not_implemented}
+    summary: "Execute an ordered list of canonical operations as one structured job."

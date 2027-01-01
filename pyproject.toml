@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "solidworks-skill"
+version = "0.1.0"
+description = "Model-agnostic SolidWorks MCP skill with canonical tool contract and Windows COM adapter"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+com = ["pywin32>=306; sys_platform == 'win32'"]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["solidworks_skill", "solidworks_skill.adapters"]
+
+[tool.setuptools.data-files]
+"solidworks_skill_contract" = ["capabilities.yaml", "contracts/tools.json"]

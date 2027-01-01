@@ -1,0 +1,346 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "contract_version": "1.0.0",
+  "$defs": {
+    "document_id": {"type": "string", "minLength": 1},
+    "point2": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {"type": "number"}
+    },
+    "point3": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {"type": "number"}
+    },
+    "export_format": {
+      "type": "string",
+      "enum": ["sldprt", "sldasm", "slddrw", "step", "stp", "iges", "igs", "stl", "dxf", "pdf", "png"]
+    },
+    "end_condition": {
+      "type": "string",
+      "enum": ["blind", "through_all", "mid_plane", "up_to_surface", "up_to_next"]
+    },
+    "response": {
+      "type": "object",
+      "required": ["ok", "verb", "adapter", "contract_version"],
+      "properties": {
+        "ok": {"type": "boolean"},
+        "verb": {"type": "string"},
+        "adapter": {"type": "string"},
+        "contract_version": {"type": "string"},
+        "level": {"type": "string"},
+        "data": {"type": "object"},
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {"type": "string"},
+            "message": {"type": "string"},
+            "hint": {"type": "string"}
+          },
+          "required": ["code", "message"]
+        }
+      }
+    }
+  },
+  "tools": {
+    "sw.session.info": {
+      "description": "Report active adapter, transport, contract version, verification levels and runtime readiness.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    "sw.document.create": {
+      "description": "Create a new part, assembly or drawing. Returns a document_id used by subsequent verbs.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["kind"],
+        "properties": {
+          "kind": {"type": "string", "enum": ["part", "assembly", "drawing"]},
+          "template": {"type": "string", "description": "Optional absolute path to a .prtdot/.asmdot/.drwdot template"},
+          "name": {"type": "string"},
+          "units": {"type": "string", "enum": ["mm", "m", "inch"], "default": "mm"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "sw.document.open": {
+      "description": "Open an existing document by absolute path.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["path"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1},
+          "read_only": {"type": "boolean", "default": false}
+        },
+        "additionalProperties": false
+      }
+    },
+    "sw.document.close": {
+      "description": "Close a document by document_id.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["document_id"],
+        "properties": {
+          "document_id": {"$ref": "#/$defs/document_id"},
+          "save": {"type": "boolean", "default": false}
+        },
+        "additionalProperties": false
+      }
+    },
+    "sw.document.save": {
+      "description": "Save a document to an absolute path. Native extension is derived from document kind when omitted.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["document_id", "path"],
+        "properties": {
+          "document_id": {"$ref": "#/$defs/document_id"},
+          "path": {"type": "string", "minLength": 1},
+          "format": {"$ref": "#/$defs/export_format"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "sw.sketch.open": {
+      "description": "Open a sketch on a named reference plane (Front Plane, Top Plane, Right Plane) or planar face.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["document_id"],
+        "properties": {
+          "document_id": {"$ref": "#/$defs/document_id"},
+          "plane": {"type": "string", "default": "Front Plane"},
+          "name": {"type": "string"},
+          "face_id": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "sw.sketch.add_entities": {
+      "description": "Add 2D sketch entities in millimetres on the active sketch plane. Adapters convert to SOLIDWORKS API metres.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["document_id", "entities"],
+        "properties": {
+          "document_id": {"$ref": "#/$defs/document_id"},
+          "entities": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["type"],
+              "properties": {
+                "type": {"type": "string", "enum": ["line", "circle", "arc", "rectangle"]},
+                "start": {"$ref": "#/$defs/point2"},
+                "end": {"$ref": "#/$defs/point2"},
+                "center": {"$ref": "#/$defs/point2"},
+                "radius": {"type": "number", "exclusiveMinimum": 0},
+                "start_angle": {"type": "number", "description": "Degrees from +X for arc entities"},
+                "end_angle": {"type": "number", "description": "Degrees from +X for arc entities"},
+                "corner1": {"$ref": "#/$defs/point2"},
+                "corner2": {"$ref": "#/$defs/point2"}
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sw.sketch.add_constraints": {
+      "description": "Add relations or a driving dimension to the active sketch.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["document_id", "constraints"],
+        "properties": {
+          "document_id": {"$ref": "#/$defs/document_id"},
+          "constraints": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["type"],
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": ["coincident", "horizontal", "vertical", "tangent", "concentric", "dimension"]
+                },
+                "entity_ids": {"type": "array", "items": {"type": "integer", "minimum": 0}},
+                "name": {"type": "string"},
+                "value": {"type": "number"}
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sw.sketch.close": {
+      "description": "Close the active sketch.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["document_id"],
+        "properties": {"document_id": {"$ref": "#/$defs/document_id"}},
+        "additionalProperties": false
+      }
+    },
+    "sw.feature.extrude": {
+      "description": "Create a boss extrude from the named or active sketch.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["document_id"],
+        "properties": {
+          "document_id": {"$ref": "#/$defs/document_id"},
+          "sketch": {"type": "string"},
+          "name": {"type": "string"},
+          "depth": {"type": "number", "exclusiveMinimum": 0},
+          "end_condition": {"$ref": "#/$defs/end_condition", "default": "blind"},
+          "reverse": {"type": "boolean", "default": false},
+          "merge": {"type": "boolean", "default": true}
+        },
+        "additionalProperties": false
+      }
+    },
+    "sw.feature.cut_extrude": {
+      "description": "Create a cut extrude from the named or active sketch.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["document_id"],
+        "properties": {
+          "document_id": {"$ref": "#/$defs/document_id"},
+          "sketch": {"type": "string"},
+          "name": {"type": "string"},
+          "depth": {"type": "number", "exclusiveMinimum": 0},
+          "end_condition": {"$ref": "#/$defs/end_condition", "default": "blind"},
+          "reverse": {"type": "boolean", "default": false}
+        },
+        "additionalProperties": false
+      }
+    },
+    "sw.feature.fillet": {
+      "description": "Constant-radius fillet on selected edges (reference only on COM adapter).",
+      "inputSchema": {
+        "type": "object",
+        "required": ["document_id", "radius"],
+        "properties": {
+          "document_id": {"$ref": "#/$defs/document_id"},
+          "radius": {"type": "number", "exclusiveMinimum": 0},
+          "edges": {"type": "array", "items": {"type": "string"}},
+          "name": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "sw.dimension.set": {
+      "description": "Set a driving dimension, e.g. D1@Sketch1 or D1@Boss-Extrude1.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["document_id", "name", "value"],
+        "properties": {
+          "document_id": {"$ref": "#/$defs/document_id"},
+          "name": {"type": "string", "minLength": 1},
+          "value": {"type": "number"},
+          "configuration": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "sw.dimension.get": {
+      "description": "List dimensions of a document, optionally filtered by name prefix.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["document_id"],
+        "properties": {
+          "document_id": {"$ref": "#/$defs/document_id"},
+          "prefix": {"type": "string"},
+          "configuration": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "sw.configuration.create": {
+      "description": "Create a named configuration in a part or assembly.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["document_id", "name"],
+        "properties": {
+          "document_id": {"$ref": "#/$defs/document_id"},
+          "name": {"type": "string", "minLength": 1},
+          "parent": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "sw.configuration.activate": {
+      "description": "Activate an existing configuration.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["document_id", "name"],
+        "properties": {
+          "document_id": {"$ref": "#/$defs/document_id"},
+          "name": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "sw.model.inspect": {
+      "description": "Read bounding box, feature tree, body count and mass properties.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["document_id"],
+        "properties": {
+          "document_id": {"$ref": "#/$defs/document_id"},
+          "include_mass_properties": {"type": "boolean", "default": true}
+        },
+        "additionalProperties": false
+      }
+    },
+    "sw.export": {
+      "description": "Export the document to a neutral or image format.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["document_id", "format", "path"],
+        "properties": {
+          "document_id": {"$ref": "#/$defs/document_id"},
+          "format": {
+            "type": "string",
+            "enum": ["step", "stp", "iges", "igs", "stl", "dxf", "pdf", "png"]
+          },
+          "path": {"type": "string", "minLength": 1},
+          "configuration": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "sw.job.run": {
+      "description": "Execute an ordered list of canonical verbs as a single structured job. No arbitrary code is evaluated.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["steps"],
+        "properties": {
+          "steps": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 200,
+            "items": {
+              "type": "object",
+              "required": ["verb", "args"],
+              "properties": {
+                "verb": {"type": "string"},
+                "args": {"type": "object"},
+                "label": {"type": "string"}
+              },
+              "additionalProperties": false
+            }
+          },
+          "stop_on_error": {"type": "boolean", "default": true}
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
