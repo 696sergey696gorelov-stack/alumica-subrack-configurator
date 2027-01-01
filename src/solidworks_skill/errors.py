@@ -1,0 +1,17 @@
+"""Structured, model-agnostic errors returned by canonical verbs."""
+
+from __future__ import annotations
+
+
+class SkillError(Exception):
+    def __init__(self, code: str, message: str, hint: str | None = None):
+        super().__init__(message)
+        self.code = code
+        self.message = message
+        self.hint = hint
+
+    def as_dict(self) -> dict[str, str]:
+        result = {"code": self.code, "message": self.message}
+        if self.hint:
+            result["hint"] = self.hint
+        return result

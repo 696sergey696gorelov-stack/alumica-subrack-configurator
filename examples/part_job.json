@@ -1,0 +1,52 @@
+{
+  "label": "Example parametric plate (mock or com_windows)",
+  "steps": [
+    {
+      "verb": "sw.document.create",
+      "args": {"kind": "part", "name": "Plate", "units": "mm"}
+    },
+    {
+      "verb": "sw.sketch.open",
+      "args": {"document_id": "active", "plane": "Front Plane", "name": "Profile"}
+    },
+    {
+      "verb": "sw.sketch.add_entities",
+      "args": {
+        "document_id": "active",
+        "entities": [
+          {"type": "rectangle", "corner1": [-40, -25], "corner2": [40, 25]},
+          {"type": "circle", "center": [-25, 0], "radius": 5},
+          {"type": "circle", "center": [25, 0], "radius": 5}
+        ]
+      }
+    },
+    {
+      "verb": "sw.sketch.close",
+      "args": {"document_id": "active"}
+    },
+    {
+      "verb": "sw.feature.extrude",
+      "args": {"document_id": "active", "depth": 8, "end_condition": "blind", "name": "BasePlate"}
+    },
+    {
+      "verb": "sw.dimension.set",
+      "args": {"document_id": "active", "name": "D1@BasePlate", "value": 10}
+    },
+    {
+      "verb": "sw.configuration.create",
+      "args": {"document_id": "active", "name": "Thick"}
+    },
+    {
+      "verb": "sw.configuration.activate",
+      "args": {"document_id": "active", "name": "Thick"}
+    },
+    {
+      "verb": "sw.model.inspect",
+      "args": {"document_id": "active"}
+    },
+    {
+      "verb": "sw.export",
+      "args": {"document_id": "active", "format": "step", "path": "C:\\solidworks-out\\plate.step"}
+    }
+  ]
+}
