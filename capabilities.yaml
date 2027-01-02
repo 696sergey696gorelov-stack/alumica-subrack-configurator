@@ -52,6 +52,60 @@ limits:
   arbitrary_code_execution: false
   headless_native_sldprt: false
 
+registry:
+  inventory: "registry/tool_inventory.json"
+  domains: "registry/canonical_domains.json"
+  source_repositories: 7
+  declared_tools: 647
+  unique_raw_names: 565
+  policy: "Catalog is discoverable via sw.capabilities.query; only verbs declared below are executable."
+
+packs:
+  core:
+    always_exposed: true
+    description: "Always visible in tools/list: session, documents, sketches, basic features, dimensions, configurations, inspection, export, jobs"
+    verbs:
+      - sw.session.info
+      - sw.document.create
+      - sw.document.open
+      - sw.document.close
+      - sw.document.save
+      - sw.sketch.open
+      - sw.sketch.add_entities
+      - sw.sketch.add_constraints
+      - sw.sketch.close
+      - sw.feature.extrude
+      - sw.feature.cut_extrude
+      - sw.feature.fillet
+      - sw.dimension.set
+      - sw.dimension.get
+      - sw.configuration.create
+      - sw.configuration.activate
+      - sw.model.inspect
+      - sw.export
+      - sw.job.run
+  discovery:
+    always_exposed: true
+    description: "Progressive disclosure: search canonical verbs and the 647-tool upstream catalog"
+    verbs:
+      - sw.capabilities.query
+  transactions:
+    always_exposed: false
+    description: "Checkpoint/rollback semantics inspired by aryesil/SolidworksMCP"
+    verbs:
+      - sw.transaction.begin
+      - sw.transaction.commit
+      - sw.transaction.rollback
+  extension:
+    always_exposed: false
+    description: "Reserved bridge to upstream catalog operations; reference_only until promoted"
+    verbs:
+      - sw.ops.invoke
+  future:
+    always_exposed: false
+    description: "Domain packs available in the upstream catalog, not yet ported to canonical verbs"
+    verbs: []
+
 verbs:
   sw.session.info:
     level: verified
@@ -129,3 +183,23 @@ verbs:
     level: pilot
     adapters: {com_windows: pilot, mock: verified, headless_occt: not_implemented}
     summary: "Execute an ordered list of canonical operations as one structured job."
+  sw.capabilities.query:
+    level: verified
+    adapters: {com_windows: verified, mock: verified, headless_occt: verified}
+    summary: "Discover canonical verbs, enabled packs and matching tools from the 647-tool upstream registry."
+  sw.transaction.begin:
+    level: pilot
+    adapters: {com_windows: pilot, mock: verified, headless_occt: not_implemented}
+    summary: "Create a checkpoint before a group of mutating operations."
+  sw.transaction.commit:
+    level: pilot
+    adapters: {com_windows: pilot, mock: verified, headless_occt: not_implemented}
+    summary: "Accept all changes made since the checkpoint."
+  sw.transaction.rollback:
+    level: pilot
+    adapters: {com_windows: pilot, mock: verified, headless_occt: not_implemented}
+    summary: "Restore the document to the checkpoint state."
+  sw.ops.invoke:
+    level: reference_only
+    adapters: {com_windows: reference_only, mock: reference_only, headless_occt: not_implemented}
+    summary: "Reserved hook for a catalog operation such as 'aryesil/SolidworksMCP:add_mate'; not executable yet."

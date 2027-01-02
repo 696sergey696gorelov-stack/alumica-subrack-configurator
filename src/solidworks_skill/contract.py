@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -15,7 +16,7 @@ LEVELS = ("verified", "pilot", "reference_only", "not_implemented")
 
 
 class Contract:
-    def __init__(self, root: Path | None = None):
+    def __init__(self, root: Path | None = None, enabled_packs: list[str] | None = None):
         candidates = [
             root,
             ROOT,
@@ -39,6 +40,23 @@ class Contract:
         self.spec: dict[str, Any] = json.loads(tools_path.read_text(encoding="utf-8"))
         self.tools: dict[str, Any] = self.spec["tools"]
         self.version: str = str(self.capabilities["contract_version"])
+        self.packs: dict[str, Any] = self.capabilities.get("packs") or {}
+        self.verb_packs: dict[str, str] = {}
+        for pack_name, pack in self.packs.items():
+            for verb in pack.get("verbs") or []:
+                self.verb_packs[verb] = pack_name
+        env_packs = [p.strip() for p in os.environ.get("SOLIDWORKS_SKILL_PACKS", "").split(",") if p.strip()]
+        chosen = enabled_packs if enabled_packs is not None else env_packs
+        self.exposed_packs = {"core", "discovery"} | {p for p in chosen if p in self.packs}
+        self.registry: dict[str, Any] = {}
+        self.domains: dict[str, Any] = {}
+        reg_meta = self.capabilities.get("registry") or {}
+        inv_path = self.root / reg_meta.get("inventory", "registry/tool_inventory.json")
+        dom_path = self.root / reg_meta.get("domains", "registry/canonical_domains.json")
+        if inv_path.is_file():
+            self.registry = json.loads(inv_path.read_text(encoding="utf-8"))
+        if dom_path.is_file():
+            self.domains = json.loads(dom_path.read_text(encoding="utf-8"))
         self.validate_consistency()
 
     def validate_consistency(self) -> None:
@@ -56,12 +74,23 @@ class Contract:
                     raise ValueError(f"Unknown adapter {adapter} for {verb}")
                 if level not in LEVELS:
                     raise ValueError(f"Unknown level {level} for {verb}/{adapter}")
+        for pack_name, pack in self.packs.items():
+            for verb in pack.get("verbs") or []:
+                if verb not in schemas:
+                    raise ValueError(f"Pack {pack_name} references unknown verb {verb}")
+
+    def pack_for(self, verb: str) -> str:
+        return self.verb_packs.get(verb, "core")
+
+    def is_exposed(self, verb: str) -> bool:
+        return self.pack_for(verb) in self.exposed_packs
 
     @property
     def mcp_tools(self) -> list[dict[str, Any]]:
         return [
             {"name": name, "description": spec["description"], "inputSchema": spec["inputSchema"]}
             for name, spec in sorted(self.tools.items())
+            if self.is_exposed(name)
         ]
 
     def level_for(self, verb: str, adapter: str) -> str:

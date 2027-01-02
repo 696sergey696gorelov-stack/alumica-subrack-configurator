@@ -19,3 +19,4 @@ packages = ["solidworks_skill", "solidworks_skill.adapters"]
 
 [tool.setuptools.data-files]
 "solidworks_skill_contract" = ["capabilities.yaml", "contracts/tools.json"]
+"solidworks_skill_contract/registry" = ["registry/tool_inventory.json", "registry/canonical_domains.json"]

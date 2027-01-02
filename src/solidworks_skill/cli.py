@@ -16,8 +16,8 @@ from .mcp import McpHandler
 from .server import serve_http, serve_stdio
 
 
-def build_dispatcher(adapter_name: str, transport: str, root=None) -> Dispatcher:
-    contract = Contract(root)
+def build_dispatcher(adapter_name: str, transport: str, root=None, enabled_packs=None) -> Dispatcher:
+    contract = Contract(root, enabled_packs=enabled_packs)
     if adapter_name == "mock":
         adapter = MockAdapter()
     elif adapter_name == "com_windows":

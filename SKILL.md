@@ -16,8 +16,14 @@ local Windows process (stdio) or a bridge (HTTP).
 2. **All lengths are millimetres** in canonical arguments (radius, depth,
    coordinates, dimension values). Adapters convert to SOLIDWORKS API metres.
 3. **Check `sw.session.info` first.** It reports the active adapter, transport,
-   contract version and verification level of every verb. `pilot` means
-   implemented but not yet accepted on the target Windows machine.
+   contract version, enabled packs and verification level of every verb. `pilot`
+   means implemented but not yet accepted on the target Windows machine.
+3b. **Discover before improvising.** `sw.capabilities.query` is the single
+   discovery entry point: pass `query`, `domain`, `pack` or `level`. It returns
+   canonical verb schemas plus matching tools from the 647-tool registry of
+   seven upstream SolidWorks MCP repositories, with source repo, license and
+   cross-repo overlap. Catalogue matches are **not executable** until promoted
+   to a canonical verb; `sw.ops.invoke` is `reference_only`.
 4. **Respect `reference_only` and `not_implemented`.** Never claim a verb
    succeeded if the response has `ok: false` or `VERB_UNAVAILABLE`.
 5. **Never present mock output as a SolidWorks model.** Mock responses carry
@@ -72,8 +78,26 @@ to the user before retrying.
 | `DOCUMENT_NOT_FOUND` | wrong id or document closed | call `sw.session.info` / `sw.document.create` |
 | `VERB_UNAVAILABLE` | verb is `reference_only` / `not_implemented` | stop; do not substitute raw COM calls |
 
+## Optional packs and transactions
+
+Only `core` and `discovery` verbs are visible in `tools/list` by default. The
+server can enable extra packs with `SOLIDWORKS_SKILL_PACKS=transactions,...`.
+With `transactions` enabled:
+
+```
+sw.transaction.begin   {document_id: "active", label: "..."}
+... mutating steps ...
+sw.transaction.commit  {transaction_id: "..."}   # or sw.transaction.rollback
+```
+
+On `com_windows` a checkpoint is a saved copy of the current document;
+`rollback` closes without saving and reopens the copy. The document must be
+saved before `begin`.
+
 ## Further reading
 
-- `capabilities.yaml` — authoritative verb levels, adapters and transports.
+- `capabilities.yaml` — authoritative verb levels, packs, adapters and transports.
 - `contracts/tools.json` — JSON Schemas of every canonical verb.
+- `registry/` — 647-tool inventory, domain map and promotion rules.
+- `docs/unification-plan.md` — how the seven upstream projects are unified.
 - `README.md` — installation and agent configuration.

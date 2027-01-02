@@ -61,13 +61,88 @@ class Dispatcher:
                 "skill_version": self.contract.capabilities.get("skill_version"),
                 "transports_available": list(self.contract.capabilities.get("transports", {})),
                 "limits": self.contract.capabilities.get("limits", {}),
+                "exposed_packs": sorted(self.contract.exposed_packs),
+                "packs": {name: {"always_exposed": bool(pack.get("always_exposed")),
+                                 "description": pack.get("description"),
+                                 "verb_count": len(pack.get("verbs") or [])}
+                          for name, pack in self.contract.packs.items()},
+                "registry": {k: v for k, v in (self.contract.capabilities.get("registry") or {}).items()
+                             if k in ("source_repositories", "declared_tools", "unique_raw_names", "policy")},
                 "verb_levels": {v: self.contract.level_for(v, self.adapter.name) for v in sorted(self.contract.tools)},
             }
+
+        if verb == "sw.capabilities.query":
+            return self._query_capabilities(args)
 
         if verb == "sw.job.run":
             return self._run_job(args)
 
         return self.adapter.execute(verb, args)
+
+    def _query_capabilities(self, args: dict[str, Any]) -> dict[str, Any]:
+        c = self.contract
+        q = (args.get("query") or "").lower()
+        domain = args.get("domain")
+        pack = args.get("pack")
+        level = args.get("level")
+        limit = args.get("limit", 50)
+
+        canonical = []
+        for name, spec in sorted(c.tools.items()):
+            verb_pack = c.pack_for(name)
+            verb_level = c.level_for(name, self.adapter.name)
+            if q and q not in name.lower() and q not in str(spec["description"]).lower():
+                continue
+            if pack and verb_pack != pack:
+                continue
+            if level and verb_level != level:
+                continue
+            if domain and domain not in str(spec["description"]).lower() and domain not in name.lower():
+                continue
+            canonical.append({
+                "verb": name, "pack": verb_pack, "exposed": c.is_exposed(name),
+                "level": verb_level, "description": spec["description"],
+                "inputSchema": spec["inputSchema"],
+            })
+
+        registry_matches: list[dict[str, Any]] = []
+        total_matches = 0
+        if args.get("include_registry", True) and c.registry:
+            tool_domains = c.domains.get("tool_domains", {})
+            tool_repos = c.domains.get("tool_repos", {})
+            domains = c.domains.get("domains", {})
+            for repo, meta in sorted(c.registry.get("repositories", {}).items()):
+                for tool in meta.get("tools", []):
+                    d = tool_domains.get(tool, "other")
+                    if q and q not in tool.lower() and q not in repo.lower() and q not in d:
+                        continue
+                    if domain and d != domain:
+                        continue
+                    total_matches += 1
+                    if len(registry_matches) < limit:
+                        registry_matches.append({
+                            "repo": repo, "tool": tool, "domain": d,
+                            "license": meta.get("license"),
+                            "shared_with": [r for r in tool_repos.get(tool, []) if r != repo],
+                        })
+        return {
+            "adapter": self.adapter.name,
+            "exposed_packs": sorted(c.exposed_packs),
+            "packs": [
+                {"name": name, "always_exposed": bool(data.get("always_exposed")),
+                 "description": data.get("description"), "verb_count": len(data.get("verbs") or [])}
+                for name, data in c.packs.items()
+            ],
+            "domains": sorted(c.domains.get("domains", {})),
+            "canonical": canonical[:limit],
+            "canonical_match_count": len(canonical),
+            "registry": {
+                "total_declared": c.registry.get("total_declared", 0),
+                "unique_raw_names": c.registry.get("unique_raw_names", 0),
+                "match_count": total_matches,
+                "matches": registry_matches,
+            },
+        }
 
     def _run_job(self, args: dict[str, Any]) -> dict[str, Any]:
         results: list[dict[str, Any]] = []

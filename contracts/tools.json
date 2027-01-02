@@ -341,6 +341,63 @@
         },
         "additionalProperties": false
       }
+    },
+    "sw.capabilities.query": {
+      "description": "Progressive discovery over canonical verbs and the 647-tool upstream registry. Returns schemas, verification levels, pack exposure and source-repo matches.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {"type": "string", "description": "Keyword matched against verb/domain/tool names"},
+          "domain": {"type": "string", "description": "Canonical domain key from registry/canonical_domains.json"},
+          "pack": {"type": "string"},
+          "level": {"type": "string", "enum": ["verified", "pilot", "reference_only", "not_implemented"]},
+          "include_registry": {"type": "boolean", "default": true},
+          "limit": {"type": "integer", "minimum": 1, "maximum": 200, "default": 50}
+        },
+        "additionalProperties": false
+      }
+    },
+    "sw.transaction.begin": {
+      "description": "Take a checkpoint before mutating operations. Mock snapshots in memory; COM saves a checkpoint copy of the current document.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "document_id": {"type": "string", "default": "active"},
+          "label": {"type": "string"},
+          "checkpoint_path": {"type": "string", "description": "Absolute path for the COM checkpoint copy"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "sw.transaction.commit": {
+      "description": "Commit a transaction and discard its checkpoint.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["transaction_id"],
+        "properties": {"transaction_id": {"type": "string", "minLength": 1}},
+        "additionalProperties": false
+      }
+    },
+    "sw.transaction.rollback": {
+      "description": "Restore the document to the transaction checkpoint.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["transaction_id"],
+        "properties": {"transaction_id": {"type": "string", "minLength": 1}},
+        "additionalProperties": false
+      }
+    },
+    "sw.ops.invoke": {
+      "description": "Reserved bridge to an upstream catalog operation, e.g. 'aryesil/SolidworksMCP:add_mate'. Reference only until promoted to a canonical verb; never evaluates code.",
+      "inputSchema": {
+        "type": "object",
+        "required": ["operation", "args"],
+        "properties": {
+          "operation": {"type": "string", "minLength": 1},
+          "args": {"type": "object"}
+        },
+        "additionalProperties": false
+      }
     }
   }
 }

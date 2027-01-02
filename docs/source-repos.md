@@ -4,22 +4,43 @@ Research snapshot: 2027-01-01. The skill does **not** copy code from these
 repositories; it unifies their capabilities behind one canonical MCP contract
 so adapters can be swapped without changing the agent side.
 
-| Repository | Stars | Language / License | What it contributed to the design | Status here |
+Verified from public GitHub HEAD snapshots: **647 declared MCP tools** across
+the seven repositories below (565 unique raw names, 63 shared verbatim across
+repos). Full per-tool inventory and domain map are in `registry/`.
+
+## Ranked MCP servers (by tool count)
+
+| Repository | Claimed / extracted | License | What it contributed | Status here |
 |---|---:|---|---|---|
-| `wzyn20051216/solidworks-automation-skill` | 3793 | Python / MIT | `capabilities.yaml` as single source of truth, verification levels (`verified/pilot/reference_only/not_implemented`), one job envelope across Skill/CLI/MCP, explicit headless vs COM boundary | Architectural reference |
-| `eyfel/mcp-server-solidworks` | 553 | Python+C# / AGPL-3.0 | C# COM executor + IR compiler idea; insight that interop DLLs must come from the installed SolidWorks | **Excluded** — archived, moved to commercial closed beta, AGPL-3.0 incompatible with permissive reuse |
-| `Cai-aa/CAD-Agent-Hub` | 289 | Python / MIT | Multi-CAD MCP hub pattern → canonical verb router with pluggable adapters | Architectural reference |
-| `alisamsam/Solidworks-MCP` | 275 | Python / MIT | Part/sketch/feature verb granularity | Contract design |
-| `andrewbartels1/SolidworksMCP-python` | 173 | Python / MIT | Part/assembly/drawing lifecycle verbs | Contract design |
-| `Haruhi764/OmniSolidWorks-Skill` | 198 | Python / MIT | Parametric parts, assemblies, exploded views | Roadmap |
-| `hjbaard/SolidWorks-MCP` | 107 | Python / MIT | Build → measure → verify loop (`sw.model.inspect`) | Contract design |
-| `vespo92/SolidworksMCP-TS` | 264 | TypeScript / MIT | Confirms MCP is the interoperable boundary across language ecosystems | Transport choice |
-| `xarial/codestack` | 417 | C# / freeware (not MIT) | SolidWorks API reference for COM call sequences | Documentation reference only |
+| `andrewbartels1/SolidworksMCP-python` | 228 / 229 | MIT | Widest operation coverage, assembly/drawing/simulation/VBA categories | Catalogued in `registry/`; verb backlog |
+| `aryesil/SolidworksMCP` | 178 / 178 | NOASSERTION | `run_transaction` (save-copy checkpoint, invariants, rollback), 501 tests, `execute_cad_plan` | **Transaction design adopted** (`sw.transaction.*`); no code copied |
+| `wzyn20051216/solidworks-automation-skill` | 72 / 70 | MIT | `capabilities.yaml` levels, 3-tool discovery gate hiding 72 native tools, neutral document + evidence graph | **Architectural basis** of this skill |
+| `AvishakeAdhikary/solidworks-mcp-server` | 58 / 58 | MIT | 58 tools + 54 YAML DSL operations, one-call YAML CAD plans | Structured `sw.job.run` instead of a bespoke DSL |
+| `lildebil0/solidworks-mcp` | 57 / 57 | MIT | 51 SW COM tools (reported unverified), PNG visual feedback, tiered exposure | Catalogued as `reference_only` until accepted on live SW |
+| `rdolan5/solidworks-mcp-2` | ≈40 / 27 + `TOOL_OPS` | MIT | Grouped tools (~122 ops), SOLIDWORKS CAM/G-code, type-library introspection | CAM/manufacturing domain in `registry/` |
+| `aiforyouself/solidworks-mcp-server` | 27 / 28 | MIT | Sheet metal / flat-pattern DXF, mm-native arguments, single-file auditability | Argument units convention |
+
+Non-MCP ecosystem projects noted in the ranking (no MCP tool catalog, so not
+counted): `eskd-part-generator` (ESKD/GOST part & drawing generator),
+`GOST-SOLIDWORKS-Settings` (macros, templates, ESD font).
+
+## Earlier architectural references (stars)
+
+| Repository | Stars | Language / License | Contribution |
+|---|---:|---|---|
+| `eyfel/mcp-server-solidworks` | 553 | Python+C# / AGPL-3.0 | IR compiler idea; interop DLL must come from the installed SW. **Excluded** — archived, commercial closed beta, AGPL-3.0 |
+| `Cai-aa/CAD-Agent-Hub` | 289 | Python / MIT | Multi-CAD MCP hub → canonical verb router |
+| `alisamsam/Solidworks-MCP` | 275 | Python / MIT | Part/sketch/feature granularity |
+| `Haruhi764/OmniSolidWorks-Skill` | 198 | Python / MIT | Parametric parts, assemblies, exploded views (roadmap) |
+| `andrewbartels1/SolidworksMCP-python` | 173 | Python / MIT | Part/assembly/drawing lifecycle |
+| `hjbaard/SolidWorks-MCP` | 107 | Python / MIT | Build → measure → verify loop (`sw.model.inspect`) |
+| `vespo92/SolidworksMCP-TS` | 264 | TypeScript / MIT | MCP as the cross-ecosystem boundary |
+| `xarial/codestack` | 417 | C# / freeware (not MIT) | SolidWorks API call-sequence reference |
 
 ## Adapter and transport decisions
 
-- **COM (`com_windows`)** — late-bound `pywin32`, because it survives version
-  changes better than a pinned PIA and needs no build toolchain on Windows.
+- **COM (`com_windows`)** — late-bound `pywin32`, survives version changes
+  better than a pinned PIA and needs no build toolchain on Windows.
 - **Headless (`headless_occt`)** — reserved, `not_implemented`. There is no
   official headless SolidWorks server; silent-mode SolidWorks is still COM.
   Headless output must never be labelled as a SolidWorks model.
@@ -30,4 +51,4 @@ so adapters can be swapped without changing the agent side.
 ## License note
 
 Everything authored in this repository is MIT-oriented original code. No code
-was copied from AGPL or closed/commercial sources.
+was copied from AGPL, NOASSERTION or closed/commercial sources.

@@ -1,0 +1,2848 @@
+{
+  "schema_version": "1.0",
+  "tool_domains": {
+    "activate_configuration": "configurations",
+    "activate_document": "documents",
+    "activate_sheet": "drawings",
+    "add_arc": "other",
+    "add_balloons": "drawings",
+    "add_bolt_connector": "session_connection",
+    "add_centerline": "other",
+    "add_chamfer": "features",
+    "add_circle": "other",
+    "add_contact_set": "other",
+    "add_cosmetic_thread": "features",
+    "add_datum_tag": "other",
+    "add_dimension": "dimensions_equations",
+    "add_dome": "other",
+    "add_draft": "features",
+    "add_drawing_view": "drawings",
+    "add_edge_flange": "bodies_topology",
+    "add_ellipse": "other",
+    "add_equation_curve": "dimensions_equations",
+    "add_fatigue_event": "other",
+    "add_fillet": "features",
+    "add_fixture": "other",
+    "add_gravity": "other",
+    "add_gtol": "other",
+    "add_line": "other",
+    "add_load": "other",
+    "add_mate": "assembly",
+    "add_mesh_control": "simulation",
+    "add_motion_damper": "assembly",
+    "add_motion_force": "assembly",
+    "add_motion_motor": "assembly",
+    "add_motion_spring": "assembly",
+    "add_motion_torque": "assembly",
+    "add_note": "drawings",
+    "add_parabola": "other",
+    "add_pin_connector": "session_connection",
+    "add_polygon": "other",
+    "add_rectangle": "other",
+    "add_remote_load": "other",
+    "add_sheet": "drawings",
+    "add_sketch_chamfer": "sketches",
+    "add_sketch_constraint": "sketches",
+    "add_sketch_dimension": "sketches",
+    "add_sketch_fillet": "sketches",
+    "add_sketch_text": "sketches",
+    "add_slot": "other",
+    "add_spline": "other",
+    "add_thermal_load": "other",
+    "add_thread_size": "features",
+    "arrange_dimensions": "dimensions_equations",
+    "auto_center_marks": "other",
+    "auto_dimension_view": "dimensions_equations",
+    "calculate_mass_properties": "measurement_verification",
+    "check_design_rules": "measurement_verification",
+    "check_drawing": "drawings",
+    "check_interference": "assembly",
+    "check_sketch_fully_defined": "sketches",
+    "classify_feature_tree": "features",
+    "close_model": "documents",
+    "combine_bodies": "bodies_topology",
+    "compare_drawing_versions": "drawings",
+    "compare_templates": "documents",
+    "create_assembly": "assembly",
+    "create_axis": "other",
+    "create_base_flange": "sheet_metal",
+    "create_bounding_box": "measurement_verification",
+    "create_center_of_mass_point": "measurement_verification",
+    "create_configuration": "configurations",
+    "create_coordinate_system": "other",
+    "create_cut_extrude": "features",
+    "create_cut_loft": "features",
+    "create_cut_revolve": "features",
+    "create_cut_sweep": "features",
+    "create_detail_view": "drawings",
+    "create_drawing": "drawings",
+    "create_drawing_view": "drawings",
+    "create_exploded_view": "assembly",
+    "create_extrusion": "other",
+    "create_feature_folder": "features",
+    "create_helix": "other",
+    "create_hole": "features",
+    "create_loft": "features",
+    "create_motion_study": "assembly",
+    "create_part": "other",
+    "create_reference_plane": "transactions_jobs",
+    "create_reference_point": "other",
+    "create_revolve": "features",
+    "create_rib": "features",
+    "create_section_view": "drawings",
+    "create_shell": "features",
+    "create_sketch": "sketches",
+    "create_sketched_bend": "sketches",
+    "create_solid_copy": "other",
+    "create_study": "other",
+    "create_study_mesh": "simulation",
+    "create_sweep": "features",
+    "create_technical_drawing": "drawings",
+    "create_thread": "features",
+    "delete_bodies": "bodies_topology",
+    "delete_configuration": "configurations",
+    "delete_equation": "dimensions_equations",
+    "delete_faces": "bodies_topology",
+    "delete_feature": "features",
+    "delete_study_item": "other",
+    "discover_solidworks_docs": "other",
+    "execute_macro": "features",
+    "exit_sketch": "sketches",
+    "export_dwg": "export_import",
+    "export_flat_pattern": "features",
+    "export_iges": "export_import",
+    "export_image": "export_import",
+    "export_pdf": "export_import",
+    "export_step": "export_import",
+    "export_stl": "export_import",
+    "find_related_api_members": "other",
+    "generate_drawing_package": "drawings",
+    "generate_vba_assembly_insert": "assembly",
+    "generate_vba_assembly_mates": "assembly",
+    "generate_vba_batch_export": "export_import",
+    "generate_vba_code": "transactions_jobs",
+    "generate_vba_drawing_dimensions": "dimensions_equations",
+    "generate_vba_drawing_views": "drawings",
+    "generate_vba_extrusion": "transactions_jobs",
+    "generate_vba_file_operations": "documents",
+    "generate_vba_macro_recorder": "transactions_jobs",
+    "generate_vba_part_modeling": "transactions_jobs",
+    "generate_vba_revolve": "features",
+    "get_api_enum": "other",
+    "get_appearance": "materials_appearance",
+    "get_custom_properties": "other",
+    "get_dimension": "dimensions_equations",
+    "get_drawing_contents": "drawings",
+    "get_file_properties": "documents",
+    "get_mass_properties": "measurement_verification",
+    "get_material": "materials_appearance",
+    "get_model_info": "session_connection",
+    "get_model_view": "drawings",
+    "get_section_properties": "other",
+    "get_selected_entities": "bodies_topology",
+    "get_study_results": "other",
+    "insert_bom_table": "other",
+    "insert_component": "assembly",
+    "insert_model_dimensions": "dimensions_equations",
+    "list_available_materials": "materials_appearance",
+    "list_bodies": "bodies_topology",
+    "list_components": "assembly",
+    "list_configurations": "configurations",
+    "list_drawing_views": "drawings",
+    "list_edges": "bodies_topology",
+    "list_equations": "dimensions_equations",
+    "list_faces": "bodies_topology",
+    "list_features": "features",
+    "list_hole_sizes": "features",
+    "list_model_dimensions": "dimensions_equations",
+    "list_open_documents": "documents",
+    "list_ray_hits": "other",
+    "list_sheets": "drawings",
+    "list_sketch_entities": "sketches",
+    "list_studies": "other",
+    "list_study_setup": "other",
+    "list_thread_sizes": "features",
+    "load_assembly": "assembly",
+    "load_part": "other",
+    "lookup_api_interface": "bodies_topology",
+    "lookup_api_method": "other",
+    "measure_entities": "measurement_verification",
+    "measure_motion": "assembly",
+    "measure_study_points": "measurement_verification",
+    "mirror_components": "features",
+    "mirror_feature": "features",
+    "move_copy_body": "bodies_topology",
+    "move_feature": "features",
+    "open_model": "documents",
+    "pack_and_go_assembly": "assembly",
+    "pattern_circular": "features",
+    "pattern_components": "features",
+    "pattern_linear": "features",
+    "rebuild_model": "documents",
+    "rename_feature": "features",
+    "replace_component": "assembly",
+    "reset_circuit_breaker": "other",
+    "run_study": "other",
+    "save_as": "documents",
+    "save_as_template": "documents",
+    "save_assembly": "documents",
+    "save_body_as_part": "documents",
+    "save_file": "documents",
+    "save_part": "documents",
+    "scale_body": "bodies_topology",
+    "search_solidworks_api_help": "other",
+    "select_face_edges": "bodies_topology",
+    "select_feature": "features",
+    "set_appearance": "materials_appearance",
+    "set_component_state": "assembly",
+    "set_construction_geometry": "other",
+    "set_custom_property": "other",
+    "set_dimension": "dimensions_equations",
+    "set_display_state": "other",
+    "set_equation": "dimensions_equations",
+    "set_exploded_view": "assembly",
+    "set_flat_pattern": "features",
+    "set_material": "materials_appearance",
+    "set_model_section": "other",
+    "set_model_view": "drawings",
+    "set_point_marks": "other",
+    "set_rollback_bar": "transactions_jobs",
+    "set_selection": "bodies_topology",
+    "set_sheet_scale": "drawings",
+    "set_sketch_text": "sketches",
+    "set_study_beams": "other",
+    "set_study_material": "materials_appearance",
+    "set_thermal_transient": "other",
+    "set_units": "other",
+    "sketch_circular_pattern": "sketches",
+    "sketch_convert_entities": "sketches",
+    "sketch_extend": "sketches",
+    "sketch_fully_define": "sketches",
+    "sketch_linear_pattern": "sketches",
+    "sketch_mirror": "sketches",
+    "sketch_offset": "sketches",
+    "sketch_trim": "sketches",
+    "sketch_tutorial_simple_hole": "sketches",
+    "split_body": "bodies_topology",
+    "suppress_feature": "features",
+    "undo": "other",
+    "update_sheet_format": "drawings",
+    "update_title_block": "drawings",
+    "verify_model": "measurement_verification",
+    "wrapper": "other",
+    "add_configuration": "configurations",
+    "add_dimensions_batch": "dimensions_equations",
+    "add_drawing_dimension": "dimensions_equations",
+    "add_equation": "dimensions_equations",
+    "advanced_cut": "features",
+    "advanced_extrude": "features",
+    "analyze_sketch_dof": "sketches",
+    "apply_draft": "features",
+    "body_volume": "bodies_topology",
+    "chamfer_edges": "features",
+    "check_assembly_interference": "assembly",
+    "check_clearance": "assembly",
+    "check_draft_analysis": "features",
+    "check_geometry": "measurement_verification",
+    "circular_pattern": "features",
+    "clear_selection": "bodies_topology",
+    "close_document": "documents",
+    "close_sketch": "documents",
+    "compare_body_silhouette_to_image": "bodies_topology",
+    "compare_revisions": "measurement_verification",
+    "compare_sketch_to_image": "sketches",
+    "compare_sketch_to_reference": "sketches",
+    "compare_sketches": "sketches",
+    "connect_solidworks": "session_connection",
+    "convert_to_sheet_metal": "drawings",
+    "create_3d_sketch": "sketches",
+    "create_cosmetic_thread": "features",
+    "create_edge_flange": "bodies_topology",
+    "create_helix_spiral": "other",
+    "create_hem": "other",
+    "create_jog": "other",
+    "create_miter_flange": "sheet_metal",
+    "create_multibody_insert": "bodies_topology",
+    "create_new_assembly": "documents",
+    "create_new_drawing": "documents",
+    "create_new_part": "documents",
+    "create_parametric_sketch": "sketches",
+    "create_revolved_body": "features",
+    "create_semantic_primitive": "other",
+    "create_sketch_on_face": "sketches",
+    "create_swept_member": "other",
+    "cut_extrude": "features",
+    "delete_component": "assembly",
+    "delete_custom_property": "other",
+    "delete_mate": "assembly",
+    "draw_3d_line": "drawings",
+    "draw_arc": "drawings",
+    "draw_circle": "drawings",
+    "draw_line": "drawings",
+    "draw_polygon": "drawings",
+    "draw_rectangle": "drawings",
+    "execute_cad_plan": "features",
+    "execute_python": "features",
+    "execute_python_async": "features",
+    "explode_assembly": "assembly",
+    "export_bundle": "export_import",
+    "export_file": "export_import",
+    "export_manufacturing_package": "export_import",
+    "export_sketch_geometry": "sketches",
+    "extrude_sketch": "sketches",
+    "fillet_edges": "features",
+    "find_where_used": "other",
+    "fix_freeze_bar": "other",
+    "fold_bends": "sheet_metal",
+    "get_assembly_bom": "assembly",
+    "get_bounding_box": "measurement_verification",
+    "get_capabilities": "other",
+    "get_cut_list": "features",
+    "get_document_info": "session_connection",
+    "get_document_units": "documents",
+    "get_environment_status": "session_connection",
+    "get_feature_status": "session_connection",
+    "get_job_result": "transactions_jobs",
+    "get_selection": "bodies_topology",
+    "get_session_metrics": "session_connection",
+    "get_sheet_metal_info": "session_connection",
+    "get_sketch_status": "session_connection",
+    "get_solidworks_info": "session_connection",
+    "hide_body": "bodies_topology",
+    "hole_wizard": "features",
+    "image_to_sketch": "sketches",
+    "insert_balloons": "drawings",
+    "insert_center_marks": "other",
+    "insert_detail_view": "drawings",
+    "insert_drawing_note": "drawings",
+    "insert_drawing_view": "drawings",
+    "insert_model_annotations": "drawings",
+    "insert_section_view": "drawings",
+    "insert_standard_views": "drawings",
+    "insert_structural_member": "other",
+    "linear_pattern": "features",
+    "list_custom_properties": "other",
+    "list_document_references": "documents",
+    "list_drawing_annotations": "drawings",
+    "list_exploded_views": "assembly",
+    "list_jobs": "transactions_jobs",
+    "list_mates": "assembly",
+    "list_rebuild_errors": "documents",
+    "measure": "measurement_verification",
+    "move_component": "assembly",
+    "normal_to_sketch": "sketches",
+    "open_document": "documents",
+    "pack_and_go": "other",
+    "probe_ray": "measurement_verification",
+    "probe_rays": "measurement_verification",
+    "probe_section": "measurement_verification",
+    "rebuild_document": "documents",
+    "recover_environment": "other",
+    "reference_axis": "other",
+    "reference_plane": "transactions_jobs",
+    "rename_body": "bodies_topology",
+    "render_sketch_svg": "sketches",
+    "revolve_boss": "features",
+    "revolve_cut": "features",
+    "run_transaction": "transactions_jobs",
+    "save_document": "documents",
+    "search_documents": "documents",
+    "section_screenshot": "export_import",
+    "select_by_name": "bodies_topology",
+    "select_face_by_ray": "bodies_topology",
+    "set_body_color": "materials_appearance",
+    "set_body_transparency": "bodies_topology",
+    "set_component_fixed": "assembly",
+    "set_component_suppression": "assembly",
+    "set_dimension_for_configuration": "dimensions_equations",
+    "set_rollback": "transactions_jobs",
+    "set_sheet_metal_parameters": "dimensions_equations",
+    "set_view_orientation": "drawings",
+    "set_view_scale": "drawings",
+    "shell": "features",
+    "show_body": "bodies_topology",
+    "show_exploded": "assembly",
+    "simple_hole": "features",
+    "sketch_contour": "sketches",
+    "sync_model_graph": "other",
+    "take_screenshot": "export_import",
+    "unfold_bends": "sheet_metal",
+    "unsuppress_feature": "features",
+    "zoom_to": "other",
+    "cadstudio_build_dxf_preview_scene": "drawings",
+    "cadstudio_check_dfm": "measurement_verification",
+    "cadstudio_check_drc": "measurement_verification",
+    "cadstudio_check_routing": "measurement_verification",
+    "cadstudio_create_ocp_loft": "features",
+    "cadstudio_create_ocp_surface": "bodies_topology",
+    "cadstudio_fea_preflight": "simulation",
+    "cadstudio_list_drc_rules": "measurement_verification",
+    "cadstudio_prepare_fea": "simulation",
+    "cadstudio_read_artifact": "other",
+    "cadstudio_resolve_backend": "other",
+    "cadstudio_review_advanced_geometry": "drawings",
+    "cadstudio_routing_preflight": "other",
+    "cadstudio_run_fea": "simulation",
+    "cadstudio_run_fea_convergence": "simulation",
+    "cadstudio_write_open_format": "documents",
+    "design_spec_build": "other",
+    "design_spec_validate": "other",
+    "solidworks_activate_configuration": "configurations",
+    "solidworks_add_coincident_mate": "assembly",
+    "solidworks_add_component": "assembly",
+    "solidworks_add_concentric_mate": "assembly",
+    "solidworks_add_distance_mate": "assembly",
+    "solidworks_add_rotary_motor": "other",
+    "solidworks_addin_host_status": "session_connection",
+    "solidworks_batch_export_files": "export_import",
+    "solidworks_bounding_box": "measurement_verification",
+    "solidworks_chamfer": "features",
+    "solidworks_close_documents": "documents",
+    "solidworks_connect": "session_connection",
+    "solidworks_create_basic_part": "other",
+    "solidworks_create_configuration": "configurations",
+    "solidworks_create_hole_feature": "features",
+    "solidworks_delete_feature": "features",
+    "solidworks_document_units": "documents",
+    "solidworks_export_active": "export_import",
+    "solidworks_export_assembly_bom": "assembly",
+    "solidworks_extrude_sketch": "sketches",
+    "solidworks_fillet": "features",
+    "solidworks_generate_drawing": "drawings",
+    "solidworks_health_check": "session_connection",
+    "solidworks_inspect_configurations": "configurations",
+    "solidworks_inspect_drawing": "drawings",
+    "solidworks_inspect_hole_features": "features",
+    "solidworks_inspect_motion_studies": "assembly",
+    "solidworks_interference_check": "assembly",
+    "solidworks_list_dimensions": "dimensions_equations",
+    "solidworks_list_edges": "bodies_topology",
+    "solidworks_lookup_api": "other",
+    "solidworks_mass_properties": "measurement_verification",
+    "solidworks_mirror_feature": "features",
+    "solidworks_new_document": "documents",
+    "solidworks_open_document": "documents",
+    "solidworks_pack_and_go_tool": "other",
+    "solidworks_pattern": "features",
+    "solidworks_recover": "other",
+    "solidworks_review_active": "drawings",
+    "solidworks_review_drawing": "drawings",
+    "solidworks_revolve": "features",
+    "solidworks_save_document": "documents",
+    "solidworks_set_appearance": "materials_appearance",
+    "solidworks_set_component_fixed": "assembly",
+    "solidworks_set_custom_properties": "other",
+    "solidworks_shell": "features",
+    "solidworks_sketch_and_extrude": "sketches",
+    "solidworks_update_dimension": "dimensions_equations",
+    "solidworks_validate_motion_study": "assembly",
+    "sw_call_tool": "other",
+    "sw_describe_tool": "features",
+    "sw_search_tools": "other",
+    "add_addin": "other",
+    "add_edge_feature": "features",
+    "add_reference_geometry": "other",
+    "add_sketch_entities": "sketches",
+    "analyze_assembly": "assembly",
+    "analyze_drawing": "drawings",
+    "analyze_model": "measurement_verification",
+    "annotate_drawing": "drawings",
+    "appearance": "materials_appearance",
+    "browse_hole_wizard": "features",
+    "browse_toolbox": "other",
+    "browse_weldment_profiles": "other",
+    "compare_documents": "documents",
+    "create_pattern": "features",
+    "decal": "other",
+    "describe_cad_ops": "features",
+    "edit_feature": "features",
+    "edit_sketch": "sketches",
+    "exploded_view": "assembly",
+    "export_document": "documents",
+    "extrude_feature": "features",
+    "get_skill": "other",
+    "inspect_cad_plan": "measurement_verification",
+    "list_documents": "documents",
+    "list_drawing_resources": "drawings",
+    "manage_memory": "other",
+    "modify_dimension": "dimensions_equations",
+    "new_document": "documents",
+    "remove_addin": "other",
+    "render": "other",
+    "run_batch": "transactions_jobs",
+    "run_macro": "transactions_jobs",
+    "scene": "other",
+    "set_configuration": "configurations",
+    "sheet_metal_feature": "features",
+    "batch_generate": "transactions_jobs",
+    "export_model": "export_import",
+    "generate_part": "other",
+    "list_catalog": "other",
+    "render_views": "drawings",
+    "run_drc": "measurement_verification",
+    "sw_activate_configuration": "configurations",
+    "sw_add_balloon": "drawings",
+    "sw_add_detail_view": "drawings",
+    "sw_add_note": "drawings",
+    "sw_add_projected_view": "drawings",
+    "sw_add_section_view": "drawings",
+    "sw_add_sheet": "drawings",
+    "sw_add_view": "drawings",
+    "sw_call": "other",
+    "sw_capture": "other",
+    "sw_chamfer": "features",
+    "sw_circular_pattern": "features",
+    "sw_clear_selection": "bodies_topology",
+    "sw_close": "documents",
+    "sw_connect": "session_connection",
+    "sw_enum": "other",
+    "sw_export_drawing": "drawings",
+    "sw_export_step": "export_import",
+    "sw_extrude": "features",
+    "sw_fillet": "features",
+    "sw_get_dimension": "dimensions_equations",
+    "sw_get_prop": "other",
+    "sw_handles": "other",
+    "sw_hole": "features",
+    "sw_insert_bom": "other",
+    "sw_insert_model_dimensions": "dimensions_equations",
+    "sw_linear_pattern": "features",
+    "sw_list_configurations": "configurations",
+    "sw_loft": "features",
+    "sw_new_drawing": "documents",
+    "sw_new_part": "documents",
+    "sw_open": "documents",
+    "sw_rebuild": "documents",
+    "sw_release": "other",
+    "sw_revolve": "features",
+    "sw_run_macro": "transactions_jobs",
+    "sw_run_vba": "transactions_jobs",
+    "sw_save": "documents",
+    "sw_select_by_id": "bodies_topology",
+    "sw_set_dimension": "dimensions_equations",
+    "sw_set_prop": "other",
+    "sw_set_titleblock": "other",
+    "sw_sketch_add_dimension": "sketches",
+    "sw_sketch_add_relation": "sketches",
+    "sw_sketch_arc": "sketches",
+    "sw_sketch_circle": "sketches",
+    "sw_sketch_exit": "sketches",
+    "sw_sketch_line": "sketches",
+    "sw_sketch_rect": "sketches",
+    "sw_sketch_start": "sketches",
+    "sw_sweep": "features",
+    "solidworks_active_document": "documents",
+    "solidworks_api": "other",
+    "solidworks_api_load": "other",
+    "solidworks_api_search": "other",
+    "solidworks_array": "other",
+    "solidworks_assembly_tree": "assembly",
+    "solidworks_batch": "transactions_jobs",
+    "solidworks_cam_connect": "session_connection",
+    "solidworks_cam_status": "session_connection",
+    "solidworks_cam_workflow": "cam_manufacturing",
+    "solidworks_cancel_job": "transactions_jobs",
+    "solidworks_discover": "other",
+    "solidworks_inspect": "measurement_verification",
+    "solidworks_job": "transactions_jobs",
+    "solidworks_modify_feature": "features",
+    "solidworks_persistent_reference": "other",
+    "solidworks_rebuild": "documents",
+    "solidworks_release": "other",
+    "solidworks_resolve_reference": "other",
+    "solidworks_save": "documents",
+    "solidworks_script": "transactions_jobs",
+    "solidworks_sketch_begin": "sketches",
+    "solidworks_templates": "documents",
+    "add_component": "assembly",
+    "cut_through": "features",
+    "export_flat_pattern_dxf": "features",
+    "get_components": "assembly",
+    "get_feature_tree": "features",
+    "inner": "other",
+    "rebuild": "documents",
+    "screenshot": "export_import",
+    "select_for_mate": "bodies_topology",
+    "sketch_circle": "sketches",
+    "sketch_line": "sketches",
+    "sketch_rectangle": "sketches"
+  },
+  "tool_repos": {
+    "activate_configuration": [
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "activate_document": [
+      "AvishakeAdhikary/solidworks-mcp-server",
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "activate_sheet": [
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "add_arc": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_balloons": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_bolt_connector": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_centerline": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_chamfer": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_circle": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_contact_set": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_cosmetic_thread": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_datum_tag": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_dimension": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_dome": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_draft": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_drawing_view": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_edge_flange": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_ellipse": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_equation_curve": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_fatigue_event": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_fillet": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_fixture": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_gravity": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_gtol": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_line": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_load": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_mate": [
+      "AvishakeAdhikary/solidworks-mcp-server",
+      "aiforyouself/solidworks-mcp-server",
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "add_mesh_control": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_motion_damper": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_motion_force": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_motion_motor": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_motion_spring": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_motion_torque": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_note": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_parabola": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_pin_connector": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_polygon": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_rectangle": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_remote_load": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_sheet": [
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "add_sketch_chamfer": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_sketch_constraint": [
+      "AvishakeAdhikary/solidworks-mcp-server",
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_sketch_dimension": [
+      "AvishakeAdhikary/solidworks-mcp-server",
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_sketch_fillet": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_sketch_text": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_slot": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_spline": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_thermal_load": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_thread_size": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "arrange_dimensions": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "auto_center_marks": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "auto_dimension_view": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "calculate_mass_properties": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "check_design_rules": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "check_drawing": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "check_interference": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "check_sketch_fully_defined": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "classify_feature_tree": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "close_model": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "combine_bodies": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "compare_drawing_versions": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "compare_templates": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "create_assembly": [
+      "aiforyouself/solidworks-mcp-server",
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "create_axis": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "create_base_flange": [
+      "aiforyouself/solidworks-mcp-server",
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "create_bounding_box": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "create_center_of_mass_point": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "create_configuration": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "create_coordinate_system": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "create_cut_extrude": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "create_cut_loft": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "create_cut_revolve": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "create_cut_sweep": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "create_detail_view": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "create_drawing": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "create_drawing_view": [
+      "AvishakeAdhikary/solidworks-mcp-server",
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "create_exploded_view": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "create_extrusion": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "create_feature_folder": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "create_helix": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "create_hole": [
+      "AvishakeAdhikary/solidworks-mcp-server",
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "create_loft": [
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "create_motion_study": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "create_part": [
+      "aiforyouself/solidworks-mcp-server",
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "create_reference_plane": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "create_reference_point": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "create_revolve": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "create_rib": [
+      "AvishakeAdhikary/solidworks-mcp-server",
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "create_section_view": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "create_shell": [
+      "AvishakeAdhikary/solidworks-mcp-server",
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "create_sketch": [
+      "AvishakeAdhikary/solidworks-mcp-server",
+      "aiforyouself/solidworks-mcp-server",
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "create_sketched_bend": [
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "create_solid_copy": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "create_study": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "create_study_mesh": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "create_sweep": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "create_technical_drawing": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "create_thread": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "delete_bodies": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "delete_configuration": [
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "delete_equation": [
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "delete_faces": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "delete_feature": [
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "delete_study_item": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "discover_solidworks_docs": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "execute_macro": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "exit_sketch": [
+      "AvishakeAdhikary/solidworks-mcp-server",
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "export_dwg": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "export_flat_pattern": [
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "export_iges": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "export_image": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "export_pdf": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "export_step": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "export_stl": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "find_related_api_members": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "generate_drawing_package": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "generate_vba_assembly_insert": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "generate_vba_assembly_mates": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "generate_vba_batch_export": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "generate_vba_code": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "generate_vba_drawing_dimensions": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "generate_vba_drawing_views": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "generate_vba_extrusion": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "generate_vba_file_operations": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "generate_vba_macro_recorder": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "generate_vba_part_modeling": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "generate_vba_revolve": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "get_api_enum": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "get_appearance": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "get_custom_properties": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "get_dimension": [
+      "aiforyouself/solidworks-mcp-server",
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "get_drawing_contents": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "get_file_properties": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "get_mass_properties": [
+      "aiforyouself/solidworks-mcp-server",
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "get_material": [
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "get_model_info": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "get_model_view": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "get_section_properties": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "get_selected_entities": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "get_study_results": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "insert_bom_table": [
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "insert_component": [
+      "AvishakeAdhikary/solidworks-mcp-server",
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "insert_model_dimensions": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "list_available_materials": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "list_bodies": [
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "list_components": [
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "list_configurations": [
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "list_drawing_views": [
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "list_edges": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "list_equations": [
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "list_faces": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "list_features": [
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "list_hole_sizes": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "list_model_dimensions": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "list_open_documents": [
+      "aiforyouself/solidworks-mcp-server",
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "list_ray_hits": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "list_sheets": [
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "list_sketch_entities": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "list_studies": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "list_study_setup": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "list_thread_sizes": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "load_assembly": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "load_part": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "lookup_api_interface": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "lookup_api_method": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "measure_entities": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "measure_motion": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "measure_study_points": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "mirror_components": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "mirror_feature": [
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "move_copy_body": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "move_feature": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "open_model": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "pack_and_go_assembly": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "pattern_circular": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "pattern_components": [
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "pattern_linear": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "rebuild_model": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "rename_feature": [
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "replace_component": [
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "reset_circuit_breaker": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "run_study": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "save_as": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "save_as_template": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "save_assembly": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "save_body_as_part": [
+      "AvishakeAdhikary/solidworks-mcp-server",
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "save_file": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "save_part": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "scale_body": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "search_solidworks_api_help": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "select_face_edges": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "select_feature": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "set_appearance": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "set_component_state": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "set_construction_geometry": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "set_custom_property": [
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "set_dimension": [
+      "aiforyouself/solidworks-mcp-server",
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "set_display_state": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "set_equation": [
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "set_exploded_view": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "set_flat_pattern": [
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "set_material": [
+      "AvishakeAdhikary/solidworks-mcp-server",
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "set_model_section": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "set_model_view": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "set_point_marks": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "set_rollback_bar": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "set_selection": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "set_sheet_scale": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "set_sketch_text": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "set_study_beams": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "set_study_material": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "set_thermal_transient": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "set_units": [
+      "AvishakeAdhikary/solidworks-mcp-server",
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "sketch_circular_pattern": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "sketch_convert_entities": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "sketch_extend": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "sketch_fully_define": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "sketch_linear_pattern": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "sketch_mirror": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "sketch_offset": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "sketch_trim": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "sketch_tutorial_simple_hole": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "split_body": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "suppress_feature": [
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "undo": [
+      "andrewbartels1/SolidworksMCP-python",
+      "aryesil/SolidworksMCP"
+    ],
+    "update_sheet_format": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "update_title_block": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "verify_model": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "wrapper": [
+      "andrewbartels1/SolidworksMCP-python"
+    ],
+    "add_configuration": [
+      "aryesil/SolidworksMCP"
+    ],
+    "add_dimensions_batch": [
+      "aryesil/SolidworksMCP"
+    ],
+    "add_drawing_dimension": [
+      "aryesil/SolidworksMCP"
+    ],
+    "add_equation": [
+      "aryesil/SolidworksMCP"
+    ],
+    "advanced_cut": [
+      "aryesil/SolidworksMCP"
+    ],
+    "advanced_extrude": [
+      "aryesil/SolidworksMCP"
+    ],
+    "analyze_sketch_dof": [
+      "aryesil/SolidworksMCP"
+    ],
+    "apply_draft": [
+      "aryesil/SolidworksMCP"
+    ],
+    "body_volume": [
+      "aryesil/SolidworksMCP"
+    ],
+    "chamfer_edges": [
+      "aryesil/SolidworksMCP"
+    ],
+    "check_assembly_interference": [
+      "aryesil/SolidworksMCP"
+    ],
+    "check_clearance": [
+      "aryesil/SolidworksMCP"
+    ],
+    "check_draft_analysis": [
+      "aryesil/SolidworksMCP"
+    ],
+    "check_geometry": [
+      "aryesil/SolidworksMCP"
+    ],
+    "circular_pattern": [
+      "aryesil/SolidworksMCP"
+    ],
+    "clear_selection": [
+      "aryesil/SolidworksMCP"
+    ],
+    "close_document": [
+      "AvishakeAdhikary/solidworks-mcp-server",
+      "aiforyouself/solidworks-mcp-server",
+      "aryesil/SolidworksMCP"
+    ],
+    "close_sketch": [
+      "aiforyouself/solidworks-mcp-server",
+      "aryesil/SolidworksMCP"
+    ],
+    "compare_body_silhouette_to_image": [
+      "aryesil/SolidworksMCP"
+    ],
+    "compare_revisions": [
+      "aryesil/SolidworksMCP"
+    ],
+    "compare_sketch_to_image": [
+      "aryesil/SolidworksMCP"
+    ],
+    "compare_sketch_to_reference": [
+      "aryesil/SolidworksMCP"
+    ],
+    "compare_sketches": [
+      "aryesil/SolidworksMCP"
+    ],
+    "connect_solidworks": [
+      "AvishakeAdhikary/solidworks-mcp-server",
+      "aiforyouself/solidworks-mcp-server",
+      "aryesil/SolidworksMCP"
+    ],
+    "convert_to_sheet_metal": [
+      "aryesil/SolidworksMCP"
+    ],
+    "create_3d_sketch": [
+      "aryesil/SolidworksMCP"
+    ],
+    "create_cosmetic_thread": [
+      "aryesil/SolidworksMCP"
+    ],
+    "create_edge_flange": [
+      "aryesil/SolidworksMCP"
+    ],
+    "create_helix_spiral": [
+      "aryesil/SolidworksMCP"
+    ],
+    "create_hem": [
+      "aryesil/SolidworksMCP"
+    ],
+    "create_jog": [
+      "aryesil/SolidworksMCP"
+    ],
+    "create_miter_flange": [
+      "aryesil/SolidworksMCP"
+    ],
+    "create_multibody_insert": [
+      "aryesil/SolidworksMCP"
+    ],
+    "create_new_assembly": [
+      "aryesil/SolidworksMCP"
+    ],
+    "create_new_drawing": [
+      "aryesil/SolidworksMCP"
+    ],
+    "create_new_part": [
+      "aryesil/SolidworksMCP"
+    ],
+    "create_parametric_sketch": [
+      "aryesil/SolidworksMCP"
+    ],
+    "create_revolved_body": [
+      "aryesil/SolidworksMCP"
+    ],
+    "create_semantic_primitive": [
+      "aryesil/SolidworksMCP"
+    ],
+    "create_sketch_on_face": [
+      "aryesil/SolidworksMCP"
+    ],
+    "create_swept_member": [
+      "aryesil/SolidworksMCP"
+    ],
+    "cut_extrude": [
+      "aryesil/SolidworksMCP"
+    ],
+    "delete_component": [
+      "aryesil/SolidworksMCP"
+    ],
+    "delete_custom_property": [
+      "aryesil/SolidworksMCP"
+    ],
+    "delete_mate": [
+      "aryesil/SolidworksMCP"
+    ],
+    "draw_3d_line": [
+      "aryesil/SolidworksMCP"
+    ],
+    "draw_arc": [
+      "aryesil/SolidworksMCP"
+    ],
+    "draw_circle": [
+      "aryesil/SolidworksMCP"
+    ],
+    "draw_line": [
+      "aryesil/SolidworksMCP"
+    ],
+    "draw_polygon": [
+      "aryesil/SolidworksMCP"
+    ],
+    "draw_rectangle": [
+      "aryesil/SolidworksMCP"
+    ],
+    "execute_cad_plan": [
+      "AvishakeAdhikary/solidworks-mcp-server",
+      "aryesil/SolidworksMCP"
+    ],
+    "execute_python": [
+      "AvishakeAdhikary/solidworks-mcp-server",
+      "aiforyouself/solidworks-mcp-server",
+      "aryesil/SolidworksMCP"
+    ],
+    "execute_python_async": [
+      "aryesil/SolidworksMCP"
+    ],
+    "explode_assembly": [
+      "aryesil/SolidworksMCP"
+    ],
+    "export_bundle": [
+      "aryesil/SolidworksMCP"
+    ],
+    "export_file": [
+      "aryesil/SolidworksMCP"
+    ],
+    "export_manufacturing_package": [
+      "aryesil/SolidworksMCP"
+    ],
+    "export_sketch_geometry": [
+      "aryesil/SolidworksMCP"
+    ],
+    "extrude_sketch": [
+      "aryesil/SolidworksMCP"
+    ],
+    "fillet_edges": [
+      "aryesil/SolidworksMCP"
+    ],
+    "find_where_used": [
+      "aryesil/SolidworksMCP"
+    ],
+    "fix_freeze_bar": [
+      "aryesil/SolidworksMCP"
+    ],
+    "fold_bends": [
+      "aryesil/SolidworksMCP"
+    ],
+    "get_assembly_bom": [
+      "aryesil/SolidworksMCP"
+    ],
+    "get_bounding_box": [
+      "aryesil/SolidworksMCP"
+    ],
+    "get_capabilities": [
+      "aryesil/SolidworksMCP"
+    ],
+    "get_cut_list": [
+      "aryesil/SolidworksMCP"
+    ],
+    "get_document_info": [
+      "aryesil/SolidworksMCP"
+    ],
+    "get_document_units": [
+      "aryesil/SolidworksMCP"
+    ],
+    "get_environment_status": [
+      "aryesil/SolidworksMCP"
+    ],
+    "get_feature_status": [
+      "aryesil/SolidworksMCP"
+    ],
+    "get_job_result": [
+      "aryesil/SolidworksMCP"
+    ],
+    "get_selection": [
+      "AvishakeAdhikary/solidworks-mcp-server",
+      "aryesil/SolidworksMCP"
+    ],
+    "get_session_metrics": [
+      "aryesil/SolidworksMCP"
+    ],
+    "get_sheet_metal_info": [
+      "aiforyouself/solidworks-mcp-server",
+      "aryesil/SolidworksMCP"
+    ],
+    "get_sketch_status": [
+      "aryesil/SolidworksMCP"
+    ],
+    "get_solidworks_info": [
+      "AvishakeAdhikary/solidworks-mcp-server",
+      "aryesil/SolidworksMCP"
+    ],
+    "hide_body": [
+      "aryesil/SolidworksMCP"
+    ],
+    "hole_wizard": [
+      "aryesil/SolidworksMCP"
+    ],
+    "image_to_sketch": [
+      "aryesil/SolidworksMCP"
+    ],
+    "insert_balloons": [
+      "aryesil/SolidworksMCP"
+    ],
+    "insert_center_marks": [
+      "aryesil/SolidworksMCP"
+    ],
+    "insert_detail_view": [
+      "aryesil/SolidworksMCP"
+    ],
+    "insert_drawing_note": [
+      "aryesil/SolidworksMCP"
+    ],
+    "insert_drawing_view": [
+      "aryesil/SolidworksMCP"
+    ],
+    "insert_model_annotations": [
+      "aryesil/SolidworksMCP"
+    ],
+    "insert_section_view": [
+      "aryesil/SolidworksMCP"
+    ],
+    "insert_standard_views": [
+      "aryesil/SolidworksMCP"
+    ],
+    "insert_structural_member": [
+      "aryesil/SolidworksMCP"
+    ],
+    "linear_pattern": [
+      "aryesil/SolidworksMCP"
+    ],
+    "list_custom_properties": [
+      "aryesil/SolidworksMCP"
+    ],
+    "list_document_references": [
+      "aryesil/SolidworksMCP"
+    ],
+    "list_drawing_annotations": [
+      "aryesil/SolidworksMCP"
+    ],
+    "list_exploded_views": [
+      "aryesil/SolidworksMCP"
+    ],
+    "list_jobs": [
+      "aryesil/SolidworksMCP"
+    ],
+    "list_mates": [
+      "aryesil/SolidworksMCP"
+    ],
+    "list_rebuild_errors": [
+      "aryesil/SolidworksMCP"
+    ],
+    "measure": [
+      "aryesil/SolidworksMCP"
+    ],
+    "move_component": [
+      "aryesil/SolidworksMCP"
+    ],
+    "normal_to_sketch": [
+      "aryesil/SolidworksMCP"
+    ],
+    "open_document": [
+      "AvishakeAdhikary/solidworks-mcp-server",
+      "aiforyouself/solidworks-mcp-server",
+      "aryesil/SolidworksMCP"
+    ],
+    "pack_and_go": [
+      "aryesil/SolidworksMCP"
+    ],
+    "probe_ray": [
+      "aryesil/SolidworksMCP"
+    ],
+    "probe_rays": [
+      "aryesil/SolidworksMCP"
+    ],
+    "probe_section": [
+      "aryesil/SolidworksMCP"
+    ],
+    "rebuild_document": [
+      "AvishakeAdhikary/solidworks-mcp-server",
+      "aryesil/SolidworksMCP"
+    ],
+    "recover_environment": [
+      "aryesil/SolidworksMCP"
+    ],
+    "reference_axis": [
+      "aryesil/SolidworksMCP"
+    ],
+    "reference_plane": [
+      "aryesil/SolidworksMCP"
+    ],
+    "rename_body": [
+      "aryesil/SolidworksMCP"
+    ],
+    "render_sketch_svg": [
+      "aryesil/SolidworksMCP"
+    ],
+    "revolve_boss": [
+      "aryesil/SolidworksMCP"
+    ],
+    "revolve_cut": [
+      "aryesil/SolidworksMCP"
+    ],
+    "run_transaction": [
+      "aryesil/SolidworksMCP"
+    ],
+    "save_document": [
+      "AvishakeAdhikary/solidworks-mcp-server",
+      "aiforyouself/solidworks-mcp-server",
+      "aryesil/SolidworksMCP"
+    ],
+    "search_documents": [
+      "aryesil/SolidworksMCP"
+    ],
+    "section_screenshot": [
+      "aryesil/SolidworksMCP"
+    ],
+    "select_by_name": [
+      "aryesil/SolidworksMCP"
+    ],
+    "select_face_by_ray": [
+      "aryesil/SolidworksMCP"
+    ],
+    "set_body_color": [
+      "aryesil/SolidworksMCP"
+    ],
+    "set_body_transparency": [
+      "aryesil/SolidworksMCP"
+    ],
+    "set_component_fixed": [
+      "aryesil/SolidworksMCP"
+    ],
+    "set_component_suppression": [
+      "aryesil/SolidworksMCP"
+    ],
+    "set_dimension_for_configuration": [
+      "aryesil/SolidworksMCP"
+    ],
+    "set_rollback": [
+      "aryesil/SolidworksMCP"
+    ],
+    "set_sheet_metal_parameters": [
+      "aryesil/SolidworksMCP"
+    ],
+    "set_view_orientation": [
+      "aryesil/SolidworksMCP"
+    ],
+    "set_view_scale": [
+      "aryesil/SolidworksMCP"
+    ],
+    "shell": [
+      "aryesil/SolidworksMCP"
+    ],
+    "show_body": [
+      "aryesil/SolidworksMCP"
+    ],
+    "show_exploded": [
+      "aryesil/SolidworksMCP"
+    ],
+    "simple_hole": [
+      "aryesil/SolidworksMCP"
+    ],
+    "sketch_contour": [
+      "aryesil/SolidworksMCP"
+    ],
+    "sync_model_graph": [
+      "aryesil/SolidworksMCP"
+    ],
+    "take_screenshot": [
+      "aryesil/SolidworksMCP"
+    ],
+    "unfold_bends": [
+      "aryesil/SolidworksMCP"
+    ],
+    "unsuppress_feature": [
+      "aryesil/SolidworksMCP"
+    ],
+    "zoom_to": [
+      "aryesil/SolidworksMCP"
+    ],
+    "cadstudio_build_dxf_preview_scene": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "cadstudio_check_dfm": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "cadstudio_check_drc": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "cadstudio_check_routing": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "cadstudio_create_ocp_loft": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "cadstudio_create_ocp_surface": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "cadstudio_fea_preflight": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "cadstudio_list_drc_rules": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "cadstudio_prepare_fea": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "cadstudio_read_artifact": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "cadstudio_resolve_backend": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "cadstudio_review_advanced_geometry": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "cadstudio_routing_preflight": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "cadstudio_run_fea": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "cadstudio_run_fea_convergence": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "cadstudio_write_open_format": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "design_spec_build": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "design_spec_validate": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_activate_configuration": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_add_coincident_mate": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_add_component": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_add_concentric_mate": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_add_distance_mate": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_add_rotary_motor": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_addin_host_status": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_batch_export_files": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_bounding_box": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_chamfer": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_close_documents": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_connect": [
+      "rdolan5/solidworks-mcp-2",
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_create_basic_part": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_create_configuration": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_create_hole_feature": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_delete_feature": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_document_units": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_export_active": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_export_assembly_bom": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_extrude_sketch": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_fillet": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_generate_drawing": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_health_check": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_inspect_configurations": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_inspect_drawing": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_inspect_hole_features": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_inspect_motion_studies": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_interference_check": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_list_dimensions": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_list_edges": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_lookup_api": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_mass_properties": [
+      "rdolan5/solidworks-mcp-2",
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_mirror_feature": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_new_document": [
+      "rdolan5/solidworks-mcp-2",
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_open_document": [
+      "rdolan5/solidworks-mcp-2",
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_pack_and_go_tool": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_pattern": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_recover": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_review_active": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_review_drawing": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_revolve": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_save_document": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_set_appearance": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_set_component_fixed": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_set_custom_properties": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_shell": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_sketch_and_extrude": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_update_dimension": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "solidworks_validate_motion_study": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "sw_call_tool": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "sw_describe_tool": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "sw_search_tools": [
+      "wzyn20051216/solidworks-automation-skill"
+    ],
+    "add_addin": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "add_edge_feature": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "add_reference_geometry": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "add_sketch_entities": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "analyze_assembly": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "analyze_drawing": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "analyze_model": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "annotate_drawing": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "appearance": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "browse_hole_wizard": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "browse_toolbox": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "browse_weldment_profiles": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "compare_documents": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "create_pattern": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "decal": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "describe_cad_ops": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "edit_feature": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "edit_sketch": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "exploded_view": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "export_document": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "extrude_feature": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "get_skill": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "inspect_cad_plan": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "list_documents": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "list_drawing_resources": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "manage_memory": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "modify_dimension": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "new_document": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "remove_addin": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "render": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "run_batch": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "run_macro": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "scene": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "set_configuration": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "sheet_metal_feature": [
+      "AvishakeAdhikary/solidworks-mcp-server"
+    ],
+    "batch_generate": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "export_model": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "generate_part": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "list_catalog": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "render_views": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "run_drc": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_activate_configuration": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_add_balloon": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_add_detail_view": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_add_note": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_add_projected_view": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_add_section_view": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_add_sheet": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_add_view": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_call": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_capture": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_chamfer": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_circular_pattern": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_clear_selection": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_close": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_connect": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_enum": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_export_drawing": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_export_step": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_extrude": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_fillet": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_get_dimension": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_get_prop": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_handles": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_hole": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_insert_bom": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_insert_model_dimensions": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_linear_pattern": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_list_configurations": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_loft": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_new_drawing": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_new_part": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_open": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_rebuild": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_release": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_revolve": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_run_macro": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_run_vba": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_save": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_select_by_id": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_set_dimension": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_set_prop": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_set_titleblock": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_sketch_add_dimension": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_sketch_add_relation": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_sketch_arc": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_sketch_circle": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_sketch_exit": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_sketch_line": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_sketch_rect": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_sketch_start": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "sw_sweep": [
+      "lildebil0/solidworks-mcp"
+    ],
+    "solidworks_active_document": [
+      "rdolan5/solidworks-mcp-2"
+    ],
+    "solidworks_api": [
+      "rdolan5/solidworks-mcp-2"
+    ],
+    "solidworks_api_load": [
+      "rdolan5/solidworks-mcp-2"
+    ],
+    "solidworks_api_search": [
+      "rdolan5/solidworks-mcp-2"
+    ],
+    "solidworks_array": [
+      "rdolan5/solidworks-mcp-2"
+    ],
+    "solidworks_assembly_tree": [
+      "rdolan5/solidworks-mcp-2"
+    ],
+    "solidworks_batch": [
+      "rdolan5/solidworks-mcp-2"
+    ],
+    "solidworks_cam_connect": [
+      "rdolan5/solidworks-mcp-2"
+    ],
+    "solidworks_cam_status": [
+      "rdolan5/solidworks-mcp-2"
+    ],
+    "solidworks_cam_workflow": [
+      "rdolan5/solidworks-mcp-2"
+    ],
+    "solidworks_cancel_job": [
+      "rdolan5/solidworks-mcp-2"
+    ],
+    "solidworks_discover": [
+      "rdolan5/solidworks-mcp-2"
+    ],
+    "solidworks_inspect": [
+      "rdolan5/solidworks-mcp-2"
+    ],
+    "solidworks_job": [
+      "rdolan5/solidworks-mcp-2"
+    ],
+    "solidworks_modify_feature": [
+      "rdolan5/solidworks-mcp-2"
+    ],
+    "solidworks_persistent_reference": [
+      "rdolan5/solidworks-mcp-2"
+    ],
+    "solidworks_rebuild": [
+      "rdolan5/solidworks-mcp-2"
+    ],
+    "solidworks_release": [
+      "rdolan5/solidworks-mcp-2"
+    ],
+    "solidworks_resolve_reference": [
+      "rdolan5/solidworks-mcp-2"
+    ],
+    "solidworks_save": [
+      "rdolan5/solidworks-mcp-2"
+    ],
+    "solidworks_script": [
+      "rdolan5/solidworks-mcp-2"
+    ],
+    "solidworks_sketch_begin": [
+      "rdolan5/solidworks-mcp-2"
+    ],
+    "solidworks_templates": [
+      "rdolan5/solidworks-mcp-2"
+    ],
+    "add_component": [
+      "aiforyouself/solidworks-mcp-server"
+    ],
+    "cut_through": [
+      "aiforyouself/solidworks-mcp-server"
+    ],
+    "export_flat_pattern_dxf": [
+      "aiforyouself/solidworks-mcp-server"
+    ],
+    "get_components": [
+      "aiforyouself/solidworks-mcp-server"
+    ],
+    "get_feature_tree": [
+      "aiforyouself/solidworks-mcp-server"
+    ],
+    "inner": [
+      "aiforyouself/solidworks-mcp-server"
+    ],
+    "rebuild": [
+      "aiforyouself/solidworks-mcp-server"
+    ],
+    "screenshot": [
+      "aiforyouself/solidworks-mcp-server"
+    ],
+    "select_for_mate": [
+      "aiforyouself/solidworks-mcp-server"
+    ],
+    "sketch_circle": [
+      "aiforyouself/solidworks-mcp-server"
+    ],
+    "sketch_line": [
+      "aiforyouself/solidworks-mcp-server"
+    ],
+    "sketch_rectangle": [
+      "aiforyouself/solidworks-mcp-server"
+    ]
+  },
+  "method": "keyword classification of extracted MCP tool names; shared names indicate semantic overlap candidates",
+  "total_unique_raw_names": 565,
+  "cross_repo_shared_names": 63,
+  "domains": {
+    "assembly": {
+      "unique_tool_names": 46,
+      "present_in_multiple_repos": 5,
+      "tool_counts_by_repo": {
+        "andrewbartels1/SolidworksMCP-python": 20,
+        "aryesil/SolidworksMCP": 16,
+        "AvishakeAdhikary/solidworks-mcp-server": 4,
+        "aiforyouself/solidworks-mcp-server": 4,
+        "wzyn20051216/solidworks-automation-skill": 9,
+        "rdolan5/solidworks-mcp-2": 1
+      },
+      "example_canonical_verbs": [
+        "add_component",
+        "add_mate",
+        "add_motion_damper",
+        "add_motion_force",
+        "add_motion_motor",
+        "add_motion_spring",
+        "add_motion_torque",
+        "analyze_assembly",
+        "check_assembly_interference",
+        "check_clearance",
+        "check_interference",
+        "create_assembly"
+      ],
+      "shared_names": [
+        "add_mate",
+        "insert_component",
+        "create_assembly",
+        "list_components",
+        "replace_component"
+      ]
+    },
+    "bodies_topology": {
+      "unique_tool_names": 31,
+      "present_in_multiple_repos": 2,
+      "tool_counts_by_repo": {
+        "andrewbartels1/SolidworksMCP-python": 14,
+        "aryesil/SolidworksMCP": 13,
+        "AvishakeAdhikary/solidworks-mcp-server": 1,
+        "wzyn20051216/solidworks-automation-skill": 2,
+        "lildebil0/solidworks-mcp": 2,
+        "aiforyouself/solidworks-mcp-server": 1
+      },
+      "example_canonical_verbs": [
+        "add_edge_flange",
+        "body_volume",
+        "cadstudio_create_ocp_surface",
+        "clear_selection",
+        "combine_bodies",
+        "compare_body_silhouette_to_image",
+        "create_edge_flange",
+        "create_multibody_insert",
+        "delete_bodies",
+        "delete_faces",
+        "get_selected_entities",
+        "get_selection"
+      ],
+      "shared_names": [
+        "list_bodies",
+        "get_selection"
+      ]
+    },
+    "cam_manufacturing": {
+      "unique_tool_names": 1,
+      "present_in_multiple_repos": 0,
+      "tool_counts_by_repo": {
+        "rdolan5/solidworks-mcp-2": 1
+      },
+      "example_canonical_verbs": [
+        "solidworks_cam_workflow"
+      ],
+      "shared_names": []
+    },
+    "configurations": {
+      "unique_tool_names": 11,
+      "present_in_multiple_repos": 3,
+      "tool_counts_by_repo": {
+        "andrewbartels1/SolidworksMCP-python": 4,
+        "aryesil/SolidworksMCP": 4,
+        "wzyn20051216/solidworks-automation-skill": 3,
+        "AvishakeAdhikary/solidworks-mcp-server": 1,
+        "lildebil0/solidworks-mcp": 2
+      },
+      "example_canonical_verbs": [
+        "activate_configuration",
+        "add_configuration",
+        "create_configuration",
+        "delete_configuration",
+        "list_configurations",
+        "set_configuration",
+        "solidworks_activate_configuration",
+        "solidworks_create_configuration",
+        "solidworks_inspect_configurations",
+        "sw_activate_configuration",
+        "sw_list_configurations"
+      ],
+      "shared_names": [
+        "activate_configuration",
+        "delete_configuration",
+        "list_configurations"
+      ]
+    },
+    "dimensions_equations": {
+      "unique_tool_names": 23,
+      "present_in_multiple_repos": 5,
+      "tool_counts_by_repo": {
+        "andrewbartels1/SolidworksMCP-python": 12,
+        "aryesil/SolidworksMCP": 10,
+        "aiforyouself/solidworks-mcp-server": 2,
+        "wzyn20051216/solidworks-automation-skill": 2,
+        "AvishakeAdhikary/solidworks-mcp-server": 1,
+        "lildebil0/solidworks-mcp": 3
+      },
+      "example_canonical_verbs": [
+        "add_dimension",
+        "add_dimensions_batch",
+        "add_drawing_dimension",
+        "add_equation",
+        "add_equation_curve",
+        "arrange_dimensions",
+        "auto_dimension_view",
+        "delete_equation",
+        "generate_vba_drawing_dimensions",
+        "get_dimension",
+        "insert_model_dimensions",
+        "list_equations"
+      ],
+      "shared_names": [
+        "get_dimension",
+        "set_dimension",
+        "delete_equation",
+        "list_equations",
+        "set_equation"
+      ]
+    },
+    "documents": {
+      "unique_tool_names": 47,
+      "present_in_multiple_repos": 10,
+      "tool_counts_by_repo": {
+        "andrewbartels1/SolidworksMCP-python": 14,
+        "aryesil/SolidworksMCP": 14,
+        "AvishakeAdhikary/solidworks-mcp-server": 10,
+        "aiforyouself/solidworks-mcp-server": 6,
+        "wzyn20051216/solidworks-automation-skill": 6,
+        "rdolan5/solidworks-mcp-2": 6,
+        "lildebil0/solidworks-mcp": 6
+      },
+      "example_canonical_verbs": [
+        "activate_document",
+        "cadstudio_write_open_format",
+        "close_document",
+        "close_model",
+        "close_sketch",
+        "compare_documents",
+        "compare_templates",
+        "create_new_assembly",
+        "create_new_drawing",
+        "create_new_part",
+        "export_document",
+        "generate_vba_file_operations"
+      ],
+      "shared_names": [
+        "activate_document",
+        "list_open_documents",
+        "close_document",
+        "open_document",
+        "save_document",
+        "save_body_as_part",
+        "close_sketch",
+        "rebuild_document",
+        "solidworks_new_document",
+        "solidworks_open_document"
+      ]
+    },
+    "drawings": {
+      "unique_tool_names": 57,
+      "present_in_multiple_repos": 5,
+      "tool_counts_by_repo": {
+        "andrewbartels1/SolidworksMCP-python": 22,
+        "aryesil/SolidworksMCP": 21,
+        "AvishakeAdhikary/solidworks-mcp-server": 4,
+        "wzyn20051216/solidworks-automation-skill": 6,
+        "lildebil0/solidworks-mcp": 9
+      },
+      "example_canonical_verbs": [
+        "activate_sheet",
+        "add_balloons",
+        "add_drawing_view",
+        "add_note",
+        "add_sheet",
+        "analyze_drawing",
+        "annotate_drawing",
+        "cadstudio_build_dxf_preview_scene",
+        "cadstudio_review_advanced_geometry",
+        "check_drawing",
+        "compare_drawing_versions",
+        "convert_to_sheet_metal"
+      ],
+      "shared_names": [
+        "activate_sheet",
+        "add_sheet",
+        "create_drawing_view",
+        "list_drawing_views",
+        "list_sheets"
+      ]
+    },
+    "export_import": {
+      "unique_tool_names": 17,
+      "present_in_multiple_repos": 0,
+      "tool_counts_by_repo": {
+        "andrewbartels1/SolidworksMCP-python": 7,
+        "aryesil/SolidworksMCP": 5,
+        "wzyn20051216/solidworks-automation-skill": 2,
+        "lildebil0/solidworks-mcp": 2,
+        "aiforyouself/solidworks-mcp-server": 1
+      },
+      "example_canonical_verbs": [
+        "export_bundle",
+        "export_dwg",
+        "export_file",
+        "export_iges",
+        "export_image",
+        "export_manufacturing_package",
+        "export_model",
+        "export_pdf",
+        "export_step",
+        "export_stl",
+        "generate_vba_batch_export",
+        "screenshot"
+      ],
+      "shared_names": []
+    },
+    "features": {
+      "unique_tool_names": 87,
+      "present_in_multiple_repos": 14,
+      "tool_counts_by_repo": {
+        "andrewbartels1/SolidworksMCP-python": 35,
+        "AvishakeAdhikary/solidworks-mcp-server": 12,
+        "aryesil/SolidworksMCP": 31,
+        "aiforyouself/solidworks-mcp-server": 4,
+        "wzyn20051216/solidworks-automation-skill": 11,
+        "lildebil0/solidworks-mcp": 9,
+        "rdolan5/solidworks-mcp-2": 1
+      },
+      "example_canonical_verbs": [
+        "add_chamfer",
+        "add_cosmetic_thread",
+        "add_draft",
+        "add_edge_feature",
+        "add_fillet",
+        "add_thread_size",
+        "advanced_cut",
+        "advanced_extrude",
+        "apply_draft",
+        "browse_hole_wizard",
+        "cadstudio_create_ocp_loft",
+        "chamfer_edges"
+      ],
+      "shared_names": [
+        "create_rib",
+        "execute_python",
+        "create_hole",
+        "create_loft",
+        "create_shell",
+        "delete_feature",
+        "export_flat_pattern",
+        "list_features",
+        "mirror_feature",
+        "pattern_components",
+        "rename_feature",
+        "set_flat_pattern",
+        "suppress_feature",
+        "execute_cad_plan"
+      ]
+    },
+    "materials_appearance": {
+      "unique_tool_names": 9,
+      "present_in_multiple_repos": 2,
+      "tool_counts_by_repo": {
+        "andrewbartels1/SolidworksMCP-python": 6,
+        "aryesil/SolidworksMCP": 3,
+        "AvishakeAdhikary/solidworks-mcp-server": 2,
+        "wzyn20051216/solidworks-automation-skill": 1
+      },
+      "example_canonical_verbs": [
+        "appearance",
+        "get_appearance",
+        "get_material",
+        "list_available_materials",
+        "set_appearance",
+        "set_body_color",
+        "set_material",
+        "set_study_material",
+        "solidworks_set_appearance"
+      ],
+      "shared_names": [
+        "set_material",
+        "get_material"
+      ]
+    },
+    "measurement_verification": {
+      "unique_tool_names": 25,
+      "present_in_multiple_repos": 2,
+      "tool_counts_by_repo": {
+        "andrewbartels1/SolidworksMCP-python": 8,
+        "aryesil/SolidworksMCP": 8,
+        "aiforyouself/solidworks-mcp-server": 1,
+        "wzyn20051216/solidworks-automation-skill": 6,
+        "rdolan5/solidworks-mcp-2": 2,
+        "AvishakeAdhikary/solidworks-mcp-server": 2,
+        "lildebil0/solidworks-mcp": 1
+      },
+      "example_canonical_verbs": [
+        "analyze_model",
+        "cadstudio_check_dfm",
+        "cadstudio_check_drc",
+        "cadstudio_check_routing",
+        "cadstudio_list_drc_rules",
+        "calculate_mass_properties",
+        "check_design_rules",
+        "check_geometry",
+        "compare_revisions",
+        "create_bounding_box",
+        "create_center_of_mass_point",
+        "get_bounding_box"
+      ],
+      "shared_names": [
+        "get_mass_properties",
+        "solidworks_mass_properties"
+      ]
+    },
+    "other": {
+      "unique_tool_names": 115,
+      "present_in_multiple_repos": 5,
+      "tool_counts_by_repo": {
+        "andrewbartels1/SolidworksMCP-python": 55,
+        "aiforyouself/solidworks-mcp-server": 2,
+        "aryesil/SolidworksMCP": 21,
+        "AvishakeAdhikary/solidworks-mcp-server": 11,
+        "wzyn20051216/solidworks-automation-skill": 13,
+        "lildebil0/solidworks-mcp": 11,
+        "rdolan5/solidworks-mcp-2": 8
+      },
+      "example_canonical_verbs": [
+        "add_addin",
+        "add_arc",
+        "add_centerline",
+        "add_circle",
+        "add_contact_set",
+        "add_datum_tag",
+        "add_dome",
+        "add_ellipse",
+        "add_fatigue_event",
+        "add_fixture",
+        "add_gravity",
+        "add_gtol"
+      ],
+      "shared_names": [
+        "set_units",
+        "create_part",
+        "insert_bom_table",
+        "set_custom_property",
+        "undo"
+      ]
+    },
+    "session_connection": {
+      "unique_tool_names": 17,
+      "present_in_multiple_repos": 4,
+      "tool_counts_by_repo": {
+        "andrewbartels1/SolidworksMCP-python": 3,
+        "aryesil/SolidworksMCP": 8,
+        "AvishakeAdhikary/solidworks-mcp-server": 2,
+        "aiforyouself/solidworks-mcp-server": 2,
+        "wzyn20051216/solidworks-automation-skill": 3,
+        "rdolan5/solidworks-mcp-2": 3,
+        "lildebil0/solidworks-mcp": 1
+      },
+      "example_canonical_verbs": [
+        "add_bolt_connector",
+        "add_pin_connector",
+        "connect_solidworks",
+        "get_document_info",
+        "get_environment_status",
+        "get_feature_status",
+        "get_model_info",
+        "get_session_metrics",
+        "get_sheet_metal_info",
+        "get_sketch_status",
+        "get_solidworks_info",
+        "solidworks_addin_host_status"
+      ],
+      "shared_names": [
+        "connect_solidworks",
+        "get_sheet_metal_info",
+        "get_solidworks_info",
+        "solidworks_connect"
+      ]
+    },
+    "sheet_metal": {
+      "unique_tool_names": 4,
+      "present_in_multiple_repos": 1,
+      "tool_counts_by_repo": {
+        "andrewbartels1/SolidworksMCP-python": 1,
+        "aryesil/SolidworksMCP": 4,
+        "aiforyouself/solidworks-mcp-server": 1
+      },
+      "example_canonical_verbs": [
+        "create_base_flange",
+        "create_miter_flange",
+        "fold_bends",
+        "unfold_bends"
+      ],
+      "shared_names": [
+        "create_base_flange"
+      ]
+    },
+    "simulation": {
+      "unique_tool_names": 6,
+      "present_in_multiple_repos": 0,
+      "tool_counts_by_repo": {
+        "andrewbartels1/SolidworksMCP-python": 2,
+        "wzyn20051216/solidworks-automation-skill": 4
+      },
+      "example_canonical_verbs": [
+        "add_mesh_control",
+        "cadstudio_fea_preflight",
+        "cadstudio_prepare_fea",
+        "cadstudio_run_fea",
+        "cadstudio_run_fea_convergence",
+        "create_study_mesh"
+      ],
+      "shared_names": []
+    },
+    "sketches": {
+      "unique_tool_names": 49,
+      "present_in_multiple_repos": 5,
+      "tool_counts_by_repo": {
+        "andrewbartels1/SolidworksMCP-python": 20,
+        "AvishakeAdhikary/solidworks-mcp-server": 6,
+        "aryesil/SolidworksMCP": 15,
+        "aiforyouself/solidworks-mcp-server": 4,
+        "wzyn20051216/solidworks-automation-skill": 2,
+        "lildebil0/solidworks-mcp": 8,
+        "rdolan5/solidworks-mcp-2": 1
+      },
+      "example_canonical_verbs": [
+        "add_sketch_chamfer",
+        "add_sketch_constraint",
+        "add_sketch_dimension",
+        "add_sketch_entities",
+        "add_sketch_fillet",
+        "add_sketch_text",
+        "analyze_sketch_dof",
+        "check_sketch_fully_defined",
+        "compare_sketch_to_image",
+        "compare_sketch_to_reference",
+        "compare_sketches",
+        "create_3d_sketch"
+      ],
+      "shared_names": [
+        "create_sketch",
+        "add_sketch_constraint",
+        "add_sketch_dimension",
+        "create_sketched_bend",
+        "exit_sketch"
+      ]
+    },
+    "transactions_jobs": {
+      "unique_tool_names": 20,
+      "present_in_multiple_repos": 0,
+      "tool_counts_by_repo": {
+        "andrewbartels1/SolidworksMCP-python": 6,
+        "aryesil/SolidworksMCP": 5,
+        "AvishakeAdhikary/solidworks-mcp-server": 2,
+        "lildebil0/solidworks-mcp": 3,
+        "rdolan5/solidworks-mcp-2": 4
+      },
+      "example_canonical_verbs": [
+        "batch_generate",
+        "create_reference_plane",
+        "generate_vba_code",
+        "generate_vba_extrusion",
+        "generate_vba_macro_recorder",
+        "generate_vba_part_modeling",
+        "get_job_result",
+        "list_jobs",
+        "reference_plane",
+        "run_batch",
+        "run_macro",
+        "run_transaction"
+      ],
+      "shared_names": []
+    }
+  }
+}

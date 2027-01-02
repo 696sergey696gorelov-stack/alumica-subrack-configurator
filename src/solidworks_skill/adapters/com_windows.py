@@ -8,7 +8,9 @@ Status: pilot — must be accepted on the Windows machine (see tools/com_probe.p
 from __future__ import annotations
 
 import os
+import shutil
 import sys
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -53,6 +55,7 @@ class ComWindowsAdapter:
         self._docs: dict[str, Any] = {}
         self._last_document: str | None = None
         self._last_sketch: dict[str, str] = {}
+        self._transactions: dict[str, dict[str, str]] = {}
         self._seq = 0
 
     # ------------------------------------------------------------------ runtime
@@ -434,3 +437,56 @@ class ComWindowsAdapter:
         self._save(doc, args["path"])
         return {"path": args["path"], "format": args["format"],
                 "configuration": args.get("configuration") or str(doc.ConfigurationManager.ActiveConfiguration.Name)}
+
+    # -------------------------------------------------------------- transactions
+    def _sw_transaction_begin(self, args: dict[str, Any]) -> dict[str, Any]:
+        doc = self._doc(args["document_id"])
+        doc.Save3(1, 0, 0)
+        source = str(doc.GetPathName() or "")
+        if not source or not Path(source).is_file():
+            raise SkillError("CHECKPOINT_FAILED", "Cannot checkpoint an unsaved document",
+                             "Save the document with sw.document.save before starting a transaction.")
+        checkpoint = args.get("checkpoint_path") or os.path.join(
+            tempfile.gettempdir(), f"sw_checkpoint_{os.getpid()}_{len(self._transactions) + 1}.sldprt"
+        )
+        if not Path(checkpoint).is_absolute():
+            raise SkillError("BAD_PATH", "checkpoint_path must be absolute")
+        shutil.copy2(source, checkpoint)
+        self._seq += 1
+        tid = f"tx-{self._seq:04d}"
+        self._transactions[tid] = {
+            "title": str(doc.GetTitle()), "document_id": args["document_id"],
+            "source": source, "checkpoint": checkpoint,
+        }
+        return {"transaction_id": tid, "document_id": args["document_id"], "checkpoint": checkpoint}
+
+    def _sw_transaction_commit(self, args: dict[str, Any]) -> dict[str, Any]:
+        tid = args["transaction_id"]
+        if tid not in self._transactions:
+            raise SkillError("TRANSACTION_NOT_FOUND", f"No open transaction {tid}")
+        tx = self._transactions.pop(tid)
+        try:
+            os.remove(tx["checkpoint"])
+        except OSError:
+            pass
+        return {"committed": True, "transaction_id": tid, "document_id": tx["document_id"]}
+
+    def _sw_transaction_rollback(self, args: dict[str, Any]) -> dict[str, Any]:
+        sw = self._connect()
+        tid = args["transaction_id"]
+        if tid not in self._transactions:
+            raise SkillError("TRANSACTION_NOT_FOUND", f"No open transaction {tid}")
+        tx = self._transactions.pop(tid)
+        if not Path(tx["checkpoint"]).is_file():
+            raise SkillError("CHECKPOINT_MISSING", f"Checkpoint file is gone: {tx['checkpoint']}")
+        sw.CloseDoc(tx["title"])
+        self._docs.pop(tx["document_id"], None)
+        doc = sw.OpenDoc6(tx["checkpoint"], 1, 0, "", 0, 0)
+        if doc is None:
+            raise SkillError("ROLLBACK_FAILED", f"Could not reopen checkpoint {tx['checkpoint']}")
+        kind = {1: "part", 2: "assembly", 3: "drawing"}.get(int(doc.GetType()), "part")
+        new_id = self._register(doc, kind, tx["checkpoint"])
+        return {
+            "rolled_back": True, "transaction_id": tid, "document_id": new_id,
+            "note": "Document was reopened from the checkpoint copy; call sw.document.save to persist it to the original path.",
+        }

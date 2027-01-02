@@ -49,6 +49,7 @@ class MockAdapter:
 
     def __init__(self) -> None:
         self.docs: dict[str, dict[str, Any]] = {}
+        self._transactions: dict[str, dict[str, Any]] = {}
         self._seq = 0
 
     def _next_id(self, prefix: str) -> str:
@@ -337,3 +338,26 @@ class MockAdapter:
             "simulated": True,
             "note": "Mock adapter does not write real CAD files. Use com_windows on a licensed Windows machine.",
         }
+
+    def _sw_transaction_begin(self, args: dict[str, Any]) -> dict[str, Any]:
+        doc = self._doc(args["document_id"])
+        self._seq += 1
+        tid = f"tx-{self._seq:04d}"
+        self._transactions[tid] = {"label": args.get("label"), "document_id": doc["id"],
+                                   "snapshot": copy.deepcopy(self.docs)}
+        return {"transaction_id": tid, "document_id": doc["id"], "checkpoint": "memory", "simulated": True}
+
+    def _sw_transaction_commit(self, args: dict[str, Any]) -> dict[str, Any]:
+        tid = args["transaction_id"]
+        if tid not in self._transactions:
+            raise SkillError("TRANSACTION_NOT_FOUND", f"No open transaction {tid}")
+        tx = self._transactions.pop(tid)
+        return {"committed": True, "transaction_id": tid, "document_id": tx["document_id"], "simulated": True}
+
+    def _sw_transaction_rollback(self, args: dict[str, Any]) -> dict[str, Any]:
+        tid = args["transaction_id"]
+        if tid not in self._transactions:
+            raise SkillError("TRANSACTION_NOT_FOUND", f"No open transaction {tid}")
+        tx = self._transactions.pop(tid)
+        self.docs = tx["snapshot"]
+        return {"rolled_back": True, "transaction_id": tid, "document_id": tx["document_id"], "simulated": True}

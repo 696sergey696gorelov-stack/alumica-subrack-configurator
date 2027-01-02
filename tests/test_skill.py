@@ -55,7 +55,8 @@ class ContractTest(unittest.TestCase):
         handler = McpHandler(self.dispatcher)
         responses = handler.handle_text(json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/list"}))
         tools = responses[0]["result"]["tools"]
-        self.assertEqual({t["name"] for t in tools}, set(self.contract.tools))
+        self.assertEqual({t["name"] for t in tools},
+                         {v for v in self.contract.tools if self.contract.is_exposed(v)})
         for tool in tools:
             self.assertEqual(tool["inputSchema"], self.contract.tools[tool["name"]]["inputSchema"])
 
@@ -206,6 +207,69 @@ class LockTest(unittest.TestCase):
                 self.assertEqual(ctx.exception.code, "COM_BUSY")
             with com_lock(lock_path=path):
                 pass
+
+
+class UnifiedRegistryTest(unittest.TestCase):
+    def test_registry_matches_seven_repos_and_counts(self):
+        c = Contract(ROOT)
+        self.assertEqual(len(c.registry["repositories"]), 7)
+        self.assertEqual(c.registry["total_declared"], 647)
+        self.assertEqual(c.registry["unique_raw_names"], 565)
+        self.assertGreaterEqual(len(c.domains["tool_domains"]), 560)
+
+    def test_discovery_query_finds_canonical_and_upstream_tools(self):
+        d = build_dispatcher("mock", "stdio", ROOT)
+        resp = d.call("sw.capabilities.query", {"query": "transaction", "limit": 10})
+        self.assertTrue(resp["ok"])
+        data = resp["data"]
+        self.assertTrue(any(v["verb"] == "sw.transaction.begin" for v in data["canonical"]))
+        self.assertGreater(data["registry"]["match_count"], 0)
+        self.assertTrue(all(m["domain"] == "transactions_jobs" or "transaction" in m["tool"].lower()
+                            for m in data["registry"]["matches"]))
+
+    def test_domain_filter(self):
+        d = build_dispatcher("mock", "stdio", ROOT)
+        c = d.contract
+        resp = d.call("sw.capabilities.query", {"domain": "sheet_metal", "limit": 100})
+        self.assertTrue(resp["ok"])
+        self.assertGreater(resp["data"]["registry"]["match_count"], 0)
+        self.assertTrue(all(c.domains["tool_domains"][m["tool"]] == "sheet_metal"
+                            for m in resp["data"]["registry"]["matches"]))
+
+    def test_pack_exposure_respects_env_configuration(self):
+        c = Contract(ROOT, enabled_packs=["transactions"])
+        exposed = {t["name"] for t in c.mcp_tools}
+        self.assertIn("sw.transaction.begin", exposed)
+        self.assertNotIn("sw.ops.invoke", exposed)
+        self.assertIn("sw.capabilities.query", exposed)
+        self.assertIn("sw.document.create", exposed)
+
+    def test_ops_invoke_is_honestly_reference_only(self):
+        d = build_dispatcher("mock", "stdio", ROOT)
+        resp = d.call("sw.ops.invoke", {"operation": "aryesil/SolidworksMCP:add_mate", "args": {}})
+        self.assertFalse(resp["ok"])
+        self.assertEqual(resp["error"]["code"], "VERB_UNAVAILABLE")
+
+
+class TransactionTest(unittest.TestCase):
+    def test_commit_and_rollback_restore_state(self):
+        d = build_dispatcher("mock", "stdio", ROOT)
+        self.assertTrue(d.call("sw.document.create", {"kind": "part", "name": "TxPart"})["ok"])
+        tx = d.call("sw.transaction.begin", {"document_id": "active", "label": "before-cut"})
+        self.assertTrue(tx["ok"])
+        tid = tx["data"]["transaction_id"]
+        self.assertTrue(d.call("sw.sketch.open", {"document_id": "active"})["ok"])
+        self.assertTrue(d.call("sw.sketch.add_entities", {"document_id": "active", "entities": [
+            {"type": "rectangle", "corner1": [0, 0], "corner2": [10, 10]}]})["ok"])
+        self.assertTrue(d.call("sw.feature.extrude", {"document_id": "active", "depth": 3})["ok"])
+        self.assertEqual(d.call("sw.model.inspect", {"document_id": "active"})["data"]["body_count"], 1)
+        self.assertTrue(d.call("sw.transaction.rollback", {"transaction_id": tid})["ok"])
+        self.assertEqual(d.call("sw.model.inspect", {"document_id": "active"})["data"]["body_count"], 0)
+
+        tx2 = d.call("sw.transaction.begin", {"document_id": "active"})["data"]["transaction_id"]
+        self.assertTrue(d.call("sw.transaction.commit", {"transaction_id": tx2})["ok"])
+        resp = d.call("sw.transaction.commit", {"transaction_id": tx2})
+        self.assertEqual(resp["error"]["code"], "TRANSACTION_NOT_FOUND")
 
 
 if __name__ == "__main__":
